@@ -1,0 +1,12 @@
+
+State Machine - |ram_codec_fsm|state
+Name state.read_ram3 state.read_ram2 state.read_ram1 state.read_ram0 state.wait1 state.wait0 state.config1 state.config0 state.idle 
+state.idle 0 0 0 0 0 0 0 0 0 
+state.config0 0 0 0 0 0 0 0 1 1 
+state.config1 0 0 0 0 0 0 1 0 1 
+state.wait0 0 0 0 0 0 1 0 0 1 
+state.wait1 0 0 0 0 1 0 0 0 1 
+state.read_ram0 0 0 0 1 0 0 0 0 1 
+state.read_ram1 0 0 1 0 0 0 0 0 1 
+state.read_ram2 0 1 0 0 0 0 0 0 1 
+state.read_ram3 1 0 0 0 0 0 0 0 1 

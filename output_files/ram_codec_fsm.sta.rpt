@@ -1,0 +1,1599 @@
+TimeQuest Timing Analyzer report for ram_codec_fsm
+Tue Nov 05 10:57:02 2024
+Quartus II 32-bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Full Version
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. TimeQuest Timing Analyzer Summary
+  3. Parallel Compilation
+  4. Clocks
+  5. Slow Model Fmax Summary
+  6. Slow Model Setup Summary
+  7. Slow Model Hold Summary
+  8. Slow Model Recovery Summary
+  9. Slow Model Removal Summary
+ 10. Slow Model Minimum Pulse Width Summary
+ 11. Slow Model Setup: 'clk'
+ 12. Slow Model Hold: 'clk'
+ 13. Slow Model Minimum Pulse Width: 'clk'
+ 14. Setup Times
+ 15. Hold Times
+ 16. Clock to Output Times
+ 17. Minimum Clock to Output Times
+ 18. Fast Model Setup Summary
+ 19. Fast Model Hold Summary
+ 20. Fast Model Recovery Summary
+ 21. Fast Model Removal Summary
+ 22. Fast Model Minimum Pulse Width Summary
+ 23. Fast Model Setup: 'clk'
+ 24. Fast Model Hold: 'clk'
+ 25. Fast Model Minimum Pulse Width: 'clk'
+ 26. Setup Times
+ 27. Hold Times
+ 28. Clock to Output Times
+ 29. Minimum Clock to Output Times
+ 30. Multicorner Timing Analysis Summary
+ 31. Setup Times
+ 32. Hold Times
+ 33. Clock to Output Times
+ 34. Minimum Clock to Output Times
+ 35. Setup Transfers
+ 36. Hold Transfers
+ 37. Report TCCS
+ 38. Report RSKM
+ 39. Unconstrained Paths
+ 40. TimeQuest Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++-----------------------------------------------------------------------------------------+
+; TimeQuest Timing Analyzer Summary                                                       ;
++--------------------+--------------------------------------------------------------------+
+; Quartus II Version ; Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Full Version ;
+; Revision Name      ; ram_codec_fsm                                                      ;
+; Device Family      ; Cyclone II                                                         ;
+; Device Name        ; EP2C20F484C7                                                       ;
+; Timing Models      ; Final                                                              ;
+; Delay Model        ; Combined                                                           ;
+; Rise/Fall Delays   ; Unavailable                                                        ;
++--------------------+--------------------------------------------------------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 20          ;
+; Maximum allowed            ; 12          ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 1           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processors 2-20        ;   0.0%      ;
++----------------------------+-------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                          ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; Clock Name ; Type ; Period ; Frequency  ; Rise  ; Fall  ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; clk        ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { clk } ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+
+
++--------------------------------------------------+
+; Slow Model Fmax Summary                          ;
++------------+-----------------+------------+------+
+; Fmax       ; Restricted Fmax ; Clock Name ; Note ;
++------------+-----------------+------------+------+
+; 309.02 MHz ; 309.02 MHz      ; clk        ;      ;
++------------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++--------------------------------+
+; Slow Model Setup Summary       ;
++-------+--------+---------------+
+; Clock ; Slack  ; End Point TNS ;
++-------+--------+---------------+
+; clk   ; -2.236 ; -146.844      ;
++-------+--------+---------------+
+
+
++-------------------------------+
+; Slow Model Hold Summary       ;
++-------+-------+---------------+
+; Clock ; Slack ; End Point TNS ;
++-------+-------+---------------+
+; clk   ; 0.445 ; 0.000         ;
++-------+-------+---------------+
+
+
+-------------------------------
+; Slow Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Slow Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Slow Model Minimum Pulse Width Summary ;
++-------+--------+-----------------------+
+; Clock ; Slack  ; End Point TNS         ;
++-------+--------+-----------------------+
+; clk   ; -1.631 ; -136.051              ;
++-------+--------+-----------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------+
+; Slow Model Setup: 'clk'                                                                                             ;
++--------+-----------------+--------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node       ; To Node            ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+-----------------+--------------------+--------------+-------------+--------------+------------+------------+
+; -2.236 ; rom_ptr[3]      ; ram_ptr[9]         ; clk          ; clk         ; 1.000        ; 0.004      ; 3.278      ;
+; -2.236 ; rom_ptr[3]      ; ram_ptr[10]        ; clk          ; clk         ; 1.000        ; 0.004      ; 3.278      ;
+; -2.236 ; rom_ptr[3]      ; ram_ptr[11]        ; clk          ; clk         ; 1.000        ; 0.004      ; 3.278      ;
+; -2.236 ; rom_ptr[3]      ; ram_ptr[12]        ; clk          ; clk         ; 1.000        ; 0.004      ; 3.278      ;
+; -2.236 ; rom_ptr[3]      ; ram_ptr[13]        ; clk          ; clk         ; 1.000        ; 0.004      ; 3.278      ;
+; -2.236 ; rom_ptr[3]      ; ram_ptr[14]        ; clk          ; clk         ; 1.000        ; 0.004      ; 3.278      ;
+; -2.236 ; rom_ptr[3]      ; ram_ptr[15]        ; clk          ; clk         ; 1.000        ; 0.004      ; 3.278      ;
+; -2.236 ; rom_ptr[3]      ; ram_ptr[16]        ; clk          ; clk         ; 1.000        ; 0.004      ; 3.278      ;
+; -2.236 ; rom_ptr[3]      ; ram_ptr[17]        ; clk          ; clk         ; 1.000        ; 0.004      ; 3.278      ;
+; -2.213 ; ram_ptr[0]      ; ram_ptr[17]        ; clk          ; clk         ; 1.000        ; 0.004      ; 3.255      ;
+; -2.165 ; rom_ptr[1]      ; ram_ptr[9]         ; clk          ; clk         ; 1.000        ; 0.004      ; 3.207      ;
+; -2.165 ; rom_ptr[1]      ; ram_ptr[10]        ; clk          ; clk         ; 1.000        ; 0.004      ; 3.207      ;
+; -2.165 ; rom_ptr[1]      ; ram_ptr[11]        ; clk          ; clk         ; 1.000        ; 0.004      ; 3.207      ;
+; -2.165 ; rom_ptr[1]      ; ram_ptr[12]        ; clk          ; clk         ; 1.000        ; 0.004      ; 3.207      ;
+; -2.165 ; rom_ptr[1]      ; ram_ptr[13]        ; clk          ; clk         ; 1.000        ; 0.004      ; 3.207      ;
+; -2.165 ; rom_ptr[1]      ; ram_ptr[14]        ; clk          ; clk         ; 1.000        ; 0.004      ; 3.207      ;
+; -2.165 ; rom_ptr[1]      ; ram_ptr[15]        ; clk          ; clk         ; 1.000        ; 0.004      ; 3.207      ;
+; -2.165 ; rom_ptr[1]      ; ram_ptr[16]        ; clk          ; clk         ; 1.000        ; 0.004      ; 3.207      ;
+; -2.165 ; rom_ptr[1]      ; ram_ptr[17]        ; clk          ; clk         ; 1.000        ; 0.004      ; 3.207      ;
+; -2.077 ; rom_ptr[0]      ; data_reg[9]        ; clk          ; clk         ; 1.000        ; -0.001     ; 3.114      ;
+; -2.067 ; ram_ptr[1]      ; ram_ptr[17]        ; clk          ; clk         ; 1.000        ; 0.004      ; 3.109      ;
+; -2.039 ; ram_ptr[0]      ; ram_ptr[16]        ; clk          ; clk         ; 1.000        ; 0.004      ; 3.081      ;
+; -2.010 ; rom_ptr[2]      ; ram_ptr[9]         ; clk          ; clk         ; 1.000        ; 0.004      ; 3.052      ;
+; -2.010 ; rom_ptr[2]      ; ram_ptr[10]        ; clk          ; clk         ; 1.000        ; 0.004      ; 3.052      ;
+; -2.010 ; rom_ptr[2]      ; ram_ptr[11]        ; clk          ; clk         ; 1.000        ; 0.004      ; 3.052      ;
+; -2.010 ; rom_ptr[2]      ; ram_ptr[12]        ; clk          ; clk         ; 1.000        ; 0.004      ; 3.052      ;
+; -2.010 ; rom_ptr[2]      ; ram_ptr[13]        ; clk          ; clk         ; 1.000        ; 0.004      ; 3.052      ;
+; -2.010 ; rom_ptr[2]      ; ram_ptr[14]        ; clk          ; clk         ; 1.000        ; 0.004      ; 3.052      ;
+; -2.010 ; rom_ptr[2]      ; ram_ptr[15]        ; clk          ; clk         ; 1.000        ; 0.004      ; 3.052      ;
+; -2.010 ; rom_ptr[2]      ; ram_ptr[16]        ; clk          ; clk         ; 1.000        ; 0.004      ; 3.052      ;
+; -2.010 ; rom_ptr[2]      ; ram_ptr[17]        ; clk          ; clk         ; 1.000        ; 0.004      ; 3.052      ;
+; -1.959 ; ram_ptr[0]      ; ram_ptr[15]        ; clk          ; clk         ; 1.000        ; 0.004      ; 3.001      ;
+; -1.947 ; ram_ptr[2]      ; ram_ptr[17]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.989      ;
+; -1.908 ; ram_ptr[3]      ; ram_ptr[17]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.950      ;
+; -1.894 ; state.read_ram3 ; ram_ptr[9]         ; clk          ; clk         ; 1.000        ; 0.004      ; 2.936      ;
+; -1.894 ; state.read_ram3 ; ram_ptr[10]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.936      ;
+; -1.894 ; state.read_ram3 ; ram_ptr[11]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.936      ;
+; -1.894 ; state.read_ram3 ; ram_ptr[12]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.936      ;
+; -1.894 ; state.read_ram3 ; ram_ptr[13]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.936      ;
+; -1.894 ; state.read_ram3 ; ram_ptr[14]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.936      ;
+; -1.894 ; state.read_ram3 ; ram_ptr[15]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.936      ;
+; -1.894 ; state.read_ram3 ; ram_ptr[16]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.936      ;
+; -1.894 ; state.read_ram3 ; ram_ptr[17]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.936      ;
+; -1.893 ; ram_ptr[1]      ; ram_ptr[16]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.935      ;
+; -1.879 ; ram_ptr[0]      ; ram_ptr[14]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.921      ;
+; -1.848 ; rom_ptr[0]      ; ram_ptr[9]         ; clk          ; clk         ; 1.000        ; 0.004      ; 2.890      ;
+; -1.848 ; rom_ptr[0]      ; ram_ptr[10]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.890      ;
+; -1.848 ; rom_ptr[0]      ; ram_ptr[11]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.890      ;
+; -1.848 ; rom_ptr[0]      ; ram_ptr[12]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.890      ;
+; -1.848 ; rom_ptr[0]      ; ram_ptr[13]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.890      ;
+; -1.848 ; rom_ptr[0]      ; ram_ptr[14]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.890      ;
+; -1.848 ; rom_ptr[0]      ; ram_ptr[15]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.890      ;
+; -1.848 ; rom_ptr[0]      ; ram_ptr[16]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.890      ;
+; -1.848 ; rom_ptr[0]      ; ram_ptr[17]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.890      ;
+; -1.813 ; ram_ptr[1]      ; ram_ptr[15]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.855      ;
+; -1.799 ; ram_ptr[0]      ; ram_ptr[13]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.841      ;
+; -1.790 ; rom_ptr[0]      ; reg_data[0]~reg0   ; clk          ; clk         ; 1.000        ; 0.000      ; 2.828      ;
+; -1.788 ; ram_ptr[4]      ; ram_ptr[17]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.830      ;
+; -1.773 ; ram_ptr[2]      ; ram_ptr[16]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.815      ;
+; -1.748 ; ram_ptr[5]      ; ram_ptr[17]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.790      ;
+; -1.737 ; rom_ptr[1]      ; data_reg[9]        ; clk          ; clk         ; 1.000        ; -0.001     ; 2.774      ;
+; -1.734 ; ram_ptr[3]      ; ram_ptr[16]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.776      ;
+; -1.733 ; ram_ptr[1]      ; ram_ptr[14]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.775      ;
+; -1.719 ; ram_ptr[0]      ; ram_ptr[12]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.761      ;
+; -1.703 ; state.config1   ; ram_ptr[9]         ; clk          ; clk         ; 1.000        ; 0.004      ; 2.745      ;
+; -1.703 ; state.config1   ; ram_ptr[10]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.745      ;
+; -1.703 ; state.config1   ; ram_ptr[11]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.745      ;
+; -1.703 ; state.config1   ; ram_ptr[12]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.745      ;
+; -1.703 ; state.config1   ; ram_ptr[13]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.745      ;
+; -1.703 ; state.config1   ; ram_ptr[14]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.745      ;
+; -1.703 ; state.config1   ; ram_ptr[15]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.745      ;
+; -1.703 ; state.config1   ; ram_ptr[16]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.745      ;
+; -1.703 ; state.config1   ; ram_ptr[17]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.745      ;
+; -1.693 ; ram_ptr[2]      ; ram_ptr[15]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.735      ;
+; -1.684 ; rom_ptr[3]      ; ram_ptr[0]         ; clk          ; clk         ; 1.000        ; 0.000      ; 2.722      ;
+; -1.684 ; rom_ptr[3]      ; ram_ptr[1]         ; clk          ; clk         ; 1.000        ; 0.000      ; 2.722      ;
+; -1.684 ; rom_ptr[3]      ; ram_ptr[2]         ; clk          ; clk         ; 1.000        ; 0.000      ; 2.722      ;
+; -1.684 ; rom_ptr[3]      ; ram_ptr[3]         ; clk          ; clk         ; 1.000        ; 0.000      ; 2.722      ;
+; -1.684 ; rom_ptr[3]      ; ram_ptr[4]         ; clk          ; clk         ; 1.000        ; 0.000      ; 2.722      ;
+; -1.684 ; rom_ptr[3]      ; ram_ptr[5]         ; clk          ; clk         ; 1.000        ; 0.000      ; 2.722      ;
+; -1.684 ; rom_ptr[3]      ; ram_ptr[6]         ; clk          ; clk         ; 1.000        ; 0.000      ; 2.722      ;
+; -1.684 ; rom_ptr[3]      ; ram_ptr[7]         ; clk          ; clk         ; 1.000        ; 0.000      ; 2.722      ;
+; -1.684 ; rom_ptr[3]      ; ram_ptr[8]         ; clk          ; clk         ; 1.000        ; 0.000      ; 2.722      ;
+; -1.676 ; left_right_1    ; ram_addr[4]~reg0   ; clk          ; clk         ; 1.000        ; 0.004      ; 2.718      ;
+; -1.676 ; left_right_1    ; ram_addr[7]~reg0   ; clk          ; clk         ; 1.000        ; 0.004      ; 2.718      ;
+; -1.663 ; state.read_ram3 ; left_out[5]~reg0   ; clk          ; clk         ; 1.000        ; -0.005     ; 2.696      ;
+; -1.663 ; state.read_ram3 ; left_out[7]~reg0   ; clk          ; clk         ; 1.000        ; -0.005     ; 2.696      ;
+; -1.663 ; state.read_ram3 ; left_out[13]~reg0  ; clk          ; clk         ; 1.000        ; -0.005     ; 2.696      ;
+; -1.663 ; state.read_ram3 ; left_out[14]~reg0  ; clk          ; clk         ; 1.000        ; -0.005     ; 2.696      ;
+; -1.663 ; state.read_ram3 ; right_out[5]~reg0  ; clk          ; clk         ; 1.000        ; -0.005     ; 2.696      ;
+; -1.663 ; state.read_ram3 ; right_out[7]~reg0  ; clk          ; clk         ; 1.000        ; -0.005     ; 2.696      ;
+; -1.663 ; state.read_ram3 ; right_out[13]~reg0 ; clk          ; clk         ; 1.000        ; -0.005     ; 2.696      ;
+; -1.663 ; state.read_ram3 ; right_out[14]~reg0 ; clk          ; clk         ; 1.000        ; -0.005     ; 2.696      ;
+; -1.654 ; ram_ptr[3]      ; ram_ptr[15]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.696      ;
+; -1.653 ; ram_ptr[1]      ; ram_ptr[13]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.695      ;
+; -1.651 ; rom_ptr[0]      ; data_reg[10]       ; clk          ; clk         ; 1.000        ; -0.001     ; 2.688      ;
+; -1.639 ; ram_ptr[0]      ; ram_ptr[11]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.681      ;
+; -1.628 ; ram_ptr[6]      ; ram_ptr[17]        ; clk          ; clk         ; 1.000        ; 0.004      ; 2.670      ;
+; -1.619 ; state.read_ram2 ; data_reg[5]        ; clk          ; clk         ; 1.000        ; -0.005     ; 2.652      ;
+; -1.619 ; state.read_ram2 ; data_reg[7]        ; clk          ; clk         ; 1.000        ; -0.005     ; 2.652      ;
++--------+-----------------+--------------------+--------------+-------------+--------------+------------+------------+
+
+
++---------------------------------------------------------------------------------------------------------------------+
+; Slow Model Hold: 'clk'                                                                                              ;
++-------+------------------+--------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node        ; To Node            ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+------------------+--------------------+--------------+-------------+--------------+------------+------------+
+; 0.445 ; state.idle       ; state.idle         ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; rom_ptr[0]       ; rom_ptr[0]         ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; rom_ptr[2]       ; rom_ptr[2]         ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; rom_ptr[3]       ; rom_ptr[3]         ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; state.wait0      ; state.wait0        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; state.wait1      ; state.wait1        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; rom_ptr[1]       ; rom_ptr[1]         ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; left_right_1     ; left_right_1       ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; data_reg[5]      ; data_reg[5]        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; data_reg[6]      ; data_reg[6]        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; data_reg[7]      ; data_reg[7]        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; data_reg[8]      ; data_reg[8]        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; data_reg[13]     ; data_reg[13]       ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; data_reg[14]     ; data_reg[14]       ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; data_reg[15]     ; data_reg[15]       ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; codec_start~reg0 ; codec_start~reg0   ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; CE~reg0          ; CE~reg0            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; LB~reg0          ; LB~reg0            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.620 ; data_reg[8]      ; left_out[8]~reg0   ; clk          ; clk         ; 0.000        ; 0.000      ; 0.906      ;
+; 0.621 ; data_reg[6]      ; left_out[6]~reg0   ; clk          ; clk         ; 0.000        ; 0.000      ; 0.907      ;
+; 0.621 ; data_reg[15]     ; left_out[15]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.907      ;
+; 0.621 ; data_reg[5]      ; right_out[5]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.907      ;
+; 0.621 ; data_reg[6]      ; right_out[6]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.907      ;
+; 0.621 ; data_reg[8]      ; right_out[8]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.907      ;
+; 0.622 ; data_reg[5]      ; left_out[5]~reg0   ; clk          ; clk         ; 0.000        ; 0.000      ; 0.908      ;
+; 0.622 ; data_reg[9]      ; right_out[9]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.908      ;
+; 0.622 ; data_reg[15]     ; right_out[15]~reg0 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.908      ;
+; 0.623 ; data_reg[9]      ; left_out[9]~reg0   ; clk          ; clk         ; 0.000        ; 0.000      ; 0.909      ;
+; 0.625 ; state.idle       ; CE~reg0            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.911      ;
+; 0.627 ; state.idle       ; state.config0      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.913      ;
+; 0.629 ; data_reg[14]     ; left_out[14]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.915      ;
+; 0.629 ; data_reg[7]      ; right_out[7]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.915      ;
+; 0.632 ; data_reg[7]      ; left_out[7]~reg0   ; clk          ; clk         ; 0.000        ; 0.000      ; 0.918      ;
+; 0.633 ; data_reg[14]     ; right_out[14]~reg0 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.919      ;
+; 0.641 ; state.config0    ; codec_start~reg0   ; clk          ; clk         ; 0.000        ; 0.000      ; 0.927      ;
+; 0.648 ; state.read_ram0  ; left_right_1       ; clk          ; clk         ; 0.000        ; 0.000      ; 0.934      ;
+; 0.653 ; state.read_ram0  ; state.read_ram1    ; clk          ; clk         ; 0.000        ; 0.000      ; 0.939      ;
+; 0.728 ; data_reg[13]     ; right_out[13]~reg0 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.014      ;
+; 0.730 ; data_reg[13]     ; left_out[13]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.016      ;
+; 0.770 ; state.read_ram1  ; state.read_ram2    ; clk          ; clk         ; 0.000        ; 0.000      ; 1.056      ;
+; 0.781 ; state.wait1      ; state.config1      ; clk          ; clk         ; 0.000        ; 0.000      ; 1.067      ;
+; 0.790 ; state.config1    ; state.config0      ; clk          ; clk         ; 0.000        ; 0.000      ; 1.076      ;
+; 0.798 ; ram_ptr[16]      ; ram_addr[16]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.084      ;
+; 0.803 ; data_reg[0]      ; left_out[0]~reg0   ; clk          ; clk         ; 0.000        ; -0.001     ; 1.088      ;
+; 0.803 ; data_reg[0]      ; right_out[0]~reg0  ; clk          ; clk         ; 0.000        ; -0.001     ; 1.088      ;
+; 0.856 ; ram_ptr[17]      ; ram_addr[17]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.142      ;
+; 0.857 ; ram_ptr[15]      ; ram_addr[15]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.143      ;
+; 0.863 ; data_reg[3]      ; right_out[3]~reg0  ; clk          ; clk         ; 0.000        ; -0.001     ; 1.148      ;
+; 0.863 ; ram_ptr[13]      ; ram_addr[13]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.149      ;
+; 0.865 ; ram_ptr[14]      ; ram_addr[14]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.151      ;
+; 0.866 ; data_reg[3]      ; left_out[3]~reg0   ; clk          ; clk         ; 0.000        ; -0.001     ; 1.151      ;
+; 0.866 ; ram_ptr[10]      ; ram_addr[10]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.152      ;
+; 0.883 ; rom_ptr[1]       ; rom_ptr[2]         ; clk          ; clk         ; 0.000        ; 0.000      ; 1.169      ;
+; 0.884 ; rom_ptr[1]       ; rom_ptr[3]         ; clk          ; clk         ; 0.000        ; 0.000      ; 1.170      ;
+; 0.917 ; state.read_ram3  ; state.read_ram0    ; clk          ; clk         ; 0.000        ; 0.000      ; 1.203      ;
+; 0.923 ; state.read_ram1  ; LB~reg0            ; clk          ; clk         ; 0.000        ; 0.000      ; 1.209      ;
+; 0.946 ; state.wait0      ; state.wait1        ; clk          ; clk         ; 0.000        ; 0.000      ; 1.232      ;
+; 0.960 ; rom_ptr[0]       ; reg_data[3]~reg0   ; clk          ; clk         ; 0.000        ; 0.000      ; 1.246      ;
+; 0.968 ; ram_ptr[10]      ; ram_ptr[10]        ; clk          ; clk         ; 0.000        ; 0.000      ; 1.254      ;
+; 0.971 ; ram_ptr[9]       ; ram_ptr[9]         ; clk          ; clk         ; 0.000        ; 0.000      ; 1.257      ;
+; 0.976 ; ram_ptr[2]       ; ram_ptr[2]         ; clk          ; clk         ; 0.000        ; 0.000      ; 1.262      ;
+; 0.976 ; ram_ptr[11]      ; ram_ptr[11]        ; clk          ; clk         ; 0.000        ; 0.000      ; 1.262      ;
+; 0.977 ; ram_ptr[4]       ; ram_ptr[4]         ; clk          ; clk         ; 0.000        ; 0.000      ; 1.263      ;
+; 0.977 ; ram_ptr[6]       ; ram_ptr[6]         ; clk          ; clk         ; 0.000        ; 0.000      ; 1.263      ;
+; 0.977 ; ram_ptr[7]       ; ram_ptr[7]         ; clk          ; clk         ; 0.000        ; 0.000      ; 1.263      ;
+; 0.977 ; ram_ptr[8]       ; ram_ptr[8]         ; clk          ; clk         ; 0.000        ; 0.000      ; 1.263      ;
+; 0.977 ; ram_ptr[13]      ; ram_ptr[13]        ; clk          ; clk         ; 0.000        ; 0.000      ; 1.263      ;
+; 0.977 ; ram_ptr[16]      ; ram_ptr[16]        ; clk          ; clk         ; 0.000        ; 0.000      ; 1.263      ;
+; 0.977 ; state.wait1      ; codec_start~reg0   ; clk          ; clk         ; 0.000        ; 0.000      ; 1.263      ;
+; 0.980 ; state.config1    ; state.read_ram0    ; clk          ; clk         ; 0.000        ; 0.000      ; 1.266      ;
+; 0.981 ; ram_ptr[0]       ; ram_ptr[0]         ; clk          ; clk         ; 0.000        ; 0.000      ; 1.267      ;
+; 0.992 ; state.config0    ; state.wait0        ; clk          ; clk         ; 0.000        ; 0.000      ; 1.278      ;
+; 0.995 ; ram_ptr[11]      ; ram_addr[11]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.281      ;
+; 1.001 ; ram_ptr[12]      ; ram_addr[12]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.287      ;
+; 1.005 ; left_right_1     ; state.read_ram1    ; clk          ; clk         ; 0.000        ; 0.000      ; 1.291      ;
+; 1.006 ; ram_ptr[17]      ; ram_ptr[17]        ; clk          ; clk         ; 0.000        ; 0.000      ; 1.292      ;
+; 1.015 ; ram_ptr[1]       ; ram_ptr[1]         ; clk          ; clk         ; 0.000        ; 0.000      ; 1.301      ;
+; 1.016 ; ram_ptr[3]       ; ram_ptr[3]         ; clk          ; clk         ; 0.000        ; 0.000      ; 1.302      ;
+; 1.016 ; ram_ptr[5]       ; ram_ptr[5]         ; clk          ; clk         ; 0.000        ; 0.000      ; 1.302      ;
+; 1.016 ; ram_ptr[12]      ; ram_ptr[12]        ; clk          ; clk         ; 0.000        ; 0.000      ; 1.302      ;
+; 1.016 ; ram_ptr[14]      ; ram_ptr[14]        ; clk          ; clk         ; 0.000        ; 0.000      ; 1.302      ;
+; 1.016 ; ram_ptr[15]      ; ram_ptr[15]        ; clk          ; clk         ; 0.000        ; 0.000      ; 1.302      ;
+; 1.042 ; rom_ptr[3]       ; reg_data[3]~reg0   ; clk          ; clk         ; 0.000        ; 0.000      ; 1.328      ;
+; 1.085 ; rom_ptr[2]       ; reg_addr[0]~reg0   ; clk          ; clk         ; 0.000        ; 0.000      ; 1.371      ;
+; 1.085 ; rom_ptr[3]       ; reg_addr[3]~reg0   ; clk          ; clk         ; 0.000        ; 0.000      ; 1.371      ;
+; 1.086 ; rom_ptr[3]       ; reg_addr[2]~reg0   ; clk          ; clk         ; 0.000        ; 0.000      ; 1.372      ;
+; 1.122 ; state.read_ram0  ; state.read_ram0    ; clk          ; clk         ; 0.000        ; 0.000      ; 1.408      ;
+; 1.123 ; rom_ptr[2]       ; data_reg[0]        ; clk          ; clk         ; 0.000        ; 0.000      ; 1.409      ;
+; 1.126 ; rom_ptr[2]       ; reg_addr[3]~reg0   ; clk          ; clk         ; 0.000        ; 0.000      ; 1.412      ;
+; 1.126 ; rom_ptr[2]       ; reg_addr[2]~reg0   ; clk          ; clk         ; 0.000        ; 0.000      ; 1.412      ;
+; 1.177 ; ram_ptr[2]       ; ram_addr[2]~reg0   ; clk          ; clk         ; 0.000        ; 0.004      ; 1.467      ;
+; 1.178 ; ram_ptr[6]       ; ram_addr[6]~reg0   ; clk          ; clk         ; 0.000        ; 0.004      ; 1.468      ;
+; 1.181 ; ram_ptr[4]       ; ram_addr[4]~reg0   ; clk          ; clk         ; 0.000        ; 0.004      ; 1.471      ;
+; 1.181 ; state.read_ram3  ; LB~reg0            ; clk          ; clk         ; 0.000        ; 0.000      ; 1.467      ;
+; 1.194 ; ram_ptr[7]       ; ram_addr[7]~reg0   ; clk          ; clk         ; 0.000        ; 0.004      ; 1.484      ;
+; 1.221 ; rom_ptr[2]       ; reg_data[2]~reg0   ; clk          ; clk         ; 0.000        ; 0.000      ; 1.507      ;
+; 1.236 ; ram_ptr[1]       ; ram_addr[1]~reg0   ; clk          ; clk         ; 0.000        ; 0.004      ; 1.526      ;
+; 1.243 ; rom_ptr[0]       ; rom_ptr[2]         ; clk          ; clk         ; 0.000        ; 0.000      ; 1.529      ;
+; 1.243 ; rom_ptr[0]       ; rom_ptr[1]         ; clk          ; clk         ; 0.000        ; 0.000      ; 1.529      ;
+; 1.244 ; rom_ptr[0]       ; rom_ptr[3]         ; clk          ; clk         ; 0.000        ; 0.000      ; 1.530      ;
++-------+------------------+--------------------+--------------+-------------+--------------+------------+------------+
+
+
++----------------------------------------------------------------------------------------------------+
+; Slow Model Minimum Pulse Width: 'clk'                                                              ;
++--------+--------------+----------------+------------------+-------+------------+-------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock ; Clock Edge ; Target            ;
++--------+--------------+----------------+------------------+-------+------------+-------------------+
+; -1.631 ; 1.000        ; 2.631          ; Port Rate        ; clk   ; Rise       ; clk               ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; CE~reg0           ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; CE~reg0           ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; LB~reg0           ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; LB~reg0           ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; codec_start~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; codec_start~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; data_reg[0]       ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[0]       ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; data_reg[10]      ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[10]      ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; data_reg[11]      ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[11]      ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; data_reg[12]      ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[12]      ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; data_reg[13]      ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[13]      ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; data_reg[14]      ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[14]      ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; data_reg[15]      ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[15]      ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; data_reg[1]       ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[1]       ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; data_reg[2]       ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[2]       ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; data_reg[3]       ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[3]       ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; data_reg[4]       ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[4]       ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; data_reg[5]       ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[5]       ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; data_reg[6]       ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[6]       ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; data_reg[7]       ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[7]       ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; data_reg[8]       ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[8]       ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; data_reg[9]       ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[9]       ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; left_out[0]~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; left_out[0]~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; left_out[10]~reg0 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; left_out[10]~reg0 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; left_out[11]~reg0 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; left_out[11]~reg0 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; left_out[12]~reg0 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; left_out[12]~reg0 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; left_out[13]~reg0 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; left_out[13]~reg0 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; left_out[14]~reg0 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; left_out[14]~reg0 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; left_out[15]~reg0 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; left_out[15]~reg0 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; left_out[1]~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; left_out[1]~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; left_out[2]~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; left_out[2]~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; left_out[3]~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; left_out[3]~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; left_out[4]~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; left_out[4]~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; left_out[5]~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; left_out[5]~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; left_out[6]~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; left_out[6]~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; left_out[7]~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; left_out[7]~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; left_out[8]~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; left_out[8]~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; left_out[9]~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; left_out[9]~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; left_right_1      ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; left_right_1      ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; ram_addr[0]~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; ram_addr[0]~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; ram_addr[10]~reg0 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; ram_addr[10]~reg0 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; ram_addr[11]~reg0 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; ram_addr[11]~reg0 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; ram_addr[12]~reg0 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; ram_addr[12]~reg0 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; ram_addr[13]~reg0 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; ram_addr[13]~reg0 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; ram_addr[14]~reg0 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; ram_addr[14]~reg0 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; ram_addr[15]~reg0 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; ram_addr[15]~reg0 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; ram_addr[16]~reg0 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; ram_addr[16]~reg0 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; ram_addr[17]~reg0 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; ram_addr[17]~reg0 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; ram_addr[1]~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; ram_addr[1]~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; ram_addr[2]~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; ram_addr[2]~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; ram_addr[3]~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; ram_addr[3]~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; ram_addr[4]~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clk   ; Rise       ; ram_addr[4]~reg0  ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clk   ; Rise       ; ram_addr[5]~reg0  ;
++--------+--------------+----------------+------------------+-------+------------+-------------------+
+
+
++-----------------------------------------------------------------------------+
+; Setup Times                                                                 ;
++---------------+------------+--------+--------+------------+-----------------+
+; Data Port     ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++---------------+------------+--------+--------+------------+-----------------+
+; codec_idle    ; clk        ; -0.379 ; -0.379 ; Rise       ; clk             ;
+; left_right    ; clk        ; 0.833  ; 0.833  ; Rise       ; clk             ;
+; play          ; clk        ; 3.799  ; 3.799  ; Rise       ; clk             ;
+; ram_data[*]   ; clk        ; 4.291  ; 4.291  ; Rise       ; clk             ;
+;  ram_data[0]  ; clk        ; 4.175  ; 4.175  ; Rise       ; clk             ;
+;  ram_data[1]  ; clk        ; 3.462  ; 3.462  ; Rise       ; clk             ;
+;  ram_data[2]  ; clk        ; 4.151  ; 4.151  ; Rise       ; clk             ;
+;  ram_data[3]  ; clk        ; 3.859  ; 3.859  ; Rise       ; clk             ;
+;  ram_data[4]  ; clk        ; 4.291  ; 4.291  ; Rise       ; clk             ;
+;  ram_data[5]  ; clk        ; 3.857  ; 3.857  ; Rise       ; clk             ;
+;  ram_data[6]  ; clk        ; 3.188  ; 3.188  ; Rise       ; clk             ;
+;  ram_data[7]  ; clk        ; 3.579  ; 3.579  ; Rise       ; clk             ;
+;  ram_data[8]  ; clk        ; 3.637  ; 3.637  ; Rise       ; clk             ;
+;  ram_data[9]  ; clk        ; 4.209  ; 4.209  ; Rise       ; clk             ;
+;  ram_data[10] ; clk        ; 3.692  ; 3.692  ; Rise       ; clk             ;
+;  ram_data[11] ; clk        ; 4.049  ; 4.049  ; Rise       ; clk             ;
+;  ram_data[12] ; clk        ; 4.083  ; 4.083  ; Rise       ; clk             ;
+;  ram_data[13] ; clk        ; 3.552  ; 3.552  ; Rise       ; clk             ;
+;  ram_data[14] ; clk        ; 3.856  ; 3.856  ; Rise       ; clk             ;
+;  ram_data[15] ; clk        ; 3.205  ; 3.205  ; Rise       ; clk             ;
+; rst           ; clk        ; 2.970  ; 2.970  ; Rise       ; clk             ;
++---------------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------------+
+; Hold Times                                                                  ;
++---------------+------------+--------+--------+------------+-----------------+
+; Data Port     ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++---------------+------------+--------+--------+------------+-----------------+
+; codec_idle    ; clk        ; 1.014  ; 1.014  ; Rise       ; clk             ;
+; left_right    ; clk        ; 0.840  ; 0.840  ; Rise       ; clk             ;
+; play          ; clk        ; -3.203 ; -3.203 ; Rise       ; clk             ;
+; ram_data[*]   ; clk        ; -2.940 ; -2.940 ; Rise       ; clk             ;
+;  ram_data[0]  ; clk        ; -3.927 ; -3.927 ; Rise       ; clk             ;
+;  ram_data[1]  ; clk        ; -3.214 ; -3.214 ; Rise       ; clk             ;
+;  ram_data[2]  ; clk        ; -3.903 ; -3.903 ; Rise       ; clk             ;
+;  ram_data[3]  ; clk        ; -3.611 ; -3.611 ; Rise       ; clk             ;
+;  ram_data[4]  ; clk        ; -4.043 ; -4.043 ; Rise       ; clk             ;
+;  ram_data[5]  ; clk        ; -3.609 ; -3.609 ; Rise       ; clk             ;
+;  ram_data[6]  ; clk        ; -2.940 ; -2.940 ; Rise       ; clk             ;
+;  ram_data[7]  ; clk        ; -3.331 ; -3.331 ; Rise       ; clk             ;
+;  ram_data[8]  ; clk        ; -3.389 ; -3.389 ; Rise       ; clk             ;
+;  ram_data[9]  ; clk        ; -3.961 ; -3.961 ; Rise       ; clk             ;
+;  ram_data[10] ; clk        ; -3.444 ; -3.444 ; Rise       ; clk             ;
+;  ram_data[11] ; clk        ; -3.801 ; -3.801 ; Rise       ; clk             ;
+;  ram_data[12] ; clk        ; -3.835 ; -3.835 ; Rise       ; clk             ;
+;  ram_data[13] ; clk        ; -3.304 ; -3.304 ; Rise       ; clk             ;
+;  ram_data[14] ; clk        ; -3.608 ; -3.608 ; Rise       ; clk             ;
+;  ram_data[15] ; clk        ; -2.957 ; -2.957 ; Rise       ; clk             ;
+; rst           ; clk        ; -1.360 ; -1.360 ; Rise       ; clk             ;
++---------------+------------+--------+--------+------------+-----------------+
+
+
++----------------------------------------------------------------------------+
+; Clock to Output Times                                                      ;
++----------------+------------+-------+-------+------------+-----------------+
+; Data Port      ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++----------------+------------+-------+-------+------------+-----------------+
+; CE             ; clk        ; 6.539 ; 6.539 ; Rise       ; clk             ;
+; LB             ; clk        ; 7.248 ; 7.248 ; Rise       ; clk             ;
+; OE             ; clk        ; 7.258 ; 7.258 ; Rise       ; clk             ;
+; UB             ; clk        ; 7.248 ; 7.248 ; Rise       ; clk             ;
+; codec_start    ; clk        ; 6.504 ; 6.504 ; Rise       ; clk             ;
+; left_out[*]    ; clk        ; 7.501 ; 7.501 ; Rise       ; clk             ;
+;  left_out[0]   ; clk        ; 7.501 ; 7.501 ; Rise       ; clk             ;
+;  left_out[1]   ; clk        ; 6.920 ; 6.920 ; Rise       ; clk             ;
+;  left_out[2]   ; clk        ; 6.922 ; 6.922 ; Rise       ; clk             ;
+;  left_out[3]   ; clk        ; 7.501 ; 7.501 ; Rise       ; clk             ;
+;  left_out[4]   ; clk        ; 6.928 ; 6.928 ; Rise       ; clk             ;
+;  left_out[5]   ; clk        ; 6.533 ; 6.533 ; Rise       ; clk             ;
+;  left_out[6]   ; clk        ; 6.529 ; 6.529 ; Rise       ; clk             ;
+;  left_out[7]   ; clk        ; 6.896 ; 6.896 ; Rise       ; clk             ;
+;  left_out[8]   ; clk        ; 6.929 ; 6.929 ; Rise       ; clk             ;
+;  left_out[9]   ; clk        ; 7.158 ; 7.158 ; Rise       ; clk             ;
+;  left_out[10]  ; clk        ; 7.166 ; 7.166 ; Rise       ; clk             ;
+;  left_out[11]  ; clk        ; 7.176 ; 7.176 ; Rise       ; clk             ;
+;  left_out[12]  ; clk        ; 7.181 ; 7.181 ; Rise       ; clk             ;
+;  left_out[13]  ; clk        ; 6.901 ; 6.901 ; Rise       ; clk             ;
+;  left_out[14]  ; clk        ; 6.503 ; 6.503 ; Rise       ; clk             ;
+;  left_out[15]  ; clk        ; 7.194 ; 7.194 ; Rise       ; clk             ;
+; ram_addr[*]    ; clk        ; 7.672 ; 7.672 ; Rise       ; clk             ;
+;  ram_addr[0]   ; clk        ; 7.314 ; 7.314 ; Rise       ; clk             ;
+;  ram_addr[1]   ; clk        ; 7.286 ; 7.286 ; Rise       ; clk             ;
+;  ram_addr[2]   ; clk        ; 7.239 ; 7.239 ; Rise       ; clk             ;
+;  ram_addr[3]   ; clk        ; 7.656 ; 7.656 ; Rise       ; clk             ;
+;  ram_addr[4]   ; clk        ; 7.531 ; 7.531 ; Rise       ; clk             ;
+;  ram_addr[5]   ; clk        ; 7.672 ; 7.672 ; Rise       ; clk             ;
+;  ram_addr[6]   ; clk        ; 6.544 ; 6.544 ; Rise       ; clk             ;
+;  ram_addr[7]   ; clk        ; 7.541 ; 7.541 ; Rise       ; clk             ;
+;  ram_addr[8]   ; clk        ; 6.877 ; 6.877 ; Rise       ; clk             ;
+;  ram_addr[9]   ; clk        ; 6.856 ; 6.856 ; Rise       ; clk             ;
+;  ram_addr[10]  ; clk        ; 6.909 ; 6.909 ; Rise       ; clk             ;
+;  ram_addr[11]  ; clk        ; 7.142 ; 7.142 ; Rise       ; clk             ;
+;  ram_addr[12]  ; clk        ; 6.773 ; 6.773 ; Rise       ; clk             ;
+;  ram_addr[13]  ; clk        ; 6.512 ; 6.512 ; Rise       ; clk             ;
+;  ram_addr[14]  ; clk        ; 7.256 ; 7.256 ; Rise       ; clk             ;
+;  ram_addr[15]  ; clk        ; 6.543 ; 6.543 ; Rise       ; clk             ;
+;  ram_addr[16]  ; clk        ; 6.867 ; 6.867 ; Rise       ; clk             ;
+;  ram_addr[17]  ; clk        ; 7.278 ; 7.278 ; Rise       ; clk             ;
+; reg_addr[*]    ; clk        ; 7.183 ; 7.183 ; Rise       ; clk             ;
+;  reg_addr[0]   ; clk        ; 7.146 ; 7.146 ; Rise       ; clk             ;
+;  reg_addr[1]   ; clk        ; 7.169 ; 7.169 ; Rise       ; clk             ;
+;  reg_addr[2]   ; clk        ; 7.109 ; 7.109 ; Rise       ; clk             ;
+;  reg_addr[3]   ; clk        ; 7.183 ; 7.183 ; Rise       ; clk             ;
+; reg_data[*]    ; clk        ; 7.507 ; 7.507 ; Rise       ; clk             ;
+;  reg_data[0]   ; clk        ; 7.188 ; 7.188 ; Rise       ; clk             ;
+;  reg_data[1]   ; clk        ; 7.507 ; 7.507 ; Rise       ; clk             ;
+;  reg_data[2]   ; clk        ; 7.195 ; 7.195 ; Rise       ; clk             ;
+;  reg_data[3]   ; clk        ; 7.090 ; 7.090 ; Rise       ; clk             ;
+;  reg_data[4]   ; clk        ; 7.110 ; 7.110 ; Rise       ; clk             ;
+; right_out[*]   ; clk        ; 7.588 ; 7.588 ; Rise       ; clk             ;
+;  right_out[0]  ; clk        ; 7.588 ; 7.588 ; Rise       ; clk             ;
+;  right_out[1]  ; clk        ; 7.475 ; 7.475 ; Rise       ; clk             ;
+;  right_out[2]  ; clk        ; 7.473 ; 7.473 ; Rise       ; clk             ;
+;  right_out[3]  ; clk        ; 7.114 ; 7.114 ; Rise       ; clk             ;
+;  right_out[4]  ; clk        ; 7.490 ; 7.490 ; Rise       ; clk             ;
+;  right_out[5]  ; clk        ; 6.892 ; 6.892 ; Rise       ; clk             ;
+;  right_out[6]  ; clk        ; 6.571 ; 6.571 ; Rise       ; clk             ;
+;  right_out[7]  ; clk        ; 6.857 ; 6.857 ; Rise       ; clk             ;
+;  right_out[8]  ; clk        ; 6.909 ; 6.909 ; Rise       ; clk             ;
+;  right_out[9]  ; clk        ; 7.147 ; 7.147 ; Rise       ; clk             ;
+;  right_out[10] ; clk        ; 7.164 ; 7.164 ; Rise       ; clk             ;
+;  right_out[11] ; clk        ; 6.931 ; 6.931 ; Rise       ; clk             ;
+;  right_out[12] ; clk        ; 6.725 ; 6.725 ; Rise       ; clk             ;
+;  right_out[13] ; clk        ; 6.783 ; 6.783 ; Rise       ; clk             ;
+;  right_out[14] ; clk        ; 6.545 ; 6.545 ; Rise       ; clk             ;
+;  right_out[15] ; clk        ; 6.909 ; 6.909 ; Rise       ; clk             ;
++----------------+------------+-------+-------+------------+-----------------+
+
+
++----------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                              ;
++----------------+------------+-------+-------+------------+-----------------+
+; Data Port      ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++----------------+------------+-------+-------+------------+-----------------+
+; CE             ; clk        ; 6.539 ; 6.539 ; Rise       ; clk             ;
+; LB             ; clk        ; 7.248 ; 7.248 ; Rise       ; clk             ;
+; OE             ; clk        ; 7.258 ; 7.258 ; Rise       ; clk             ;
+; UB             ; clk        ; 7.248 ; 7.248 ; Rise       ; clk             ;
+; codec_start    ; clk        ; 6.504 ; 6.504 ; Rise       ; clk             ;
+; left_out[*]    ; clk        ; 6.503 ; 6.503 ; Rise       ; clk             ;
+;  left_out[0]   ; clk        ; 7.501 ; 7.501 ; Rise       ; clk             ;
+;  left_out[1]   ; clk        ; 6.920 ; 6.920 ; Rise       ; clk             ;
+;  left_out[2]   ; clk        ; 6.922 ; 6.922 ; Rise       ; clk             ;
+;  left_out[3]   ; clk        ; 7.501 ; 7.501 ; Rise       ; clk             ;
+;  left_out[4]   ; clk        ; 6.928 ; 6.928 ; Rise       ; clk             ;
+;  left_out[5]   ; clk        ; 6.533 ; 6.533 ; Rise       ; clk             ;
+;  left_out[6]   ; clk        ; 6.529 ; 6.529 ; Rise       ; clk             ;
+;  left_out[7]   ; clk        ; 6.896 ; 6.896 ; Rise       ; clk             ;
+;  left_out[8]   ; clk        ; 6.929 ; 6.929 ; Rise       ; clk             ;
+;  left_out[9]   ; clk        ; 7.158 ; 7.158 ; Rise       ; clk             ;
+;  left_out[10]  ; clk        ; 7.166 ; 7.166 ; Rise       ; clk             ;
+;  left_out[11]  ; clk        ; 7.176 ; 7.176 ; Rise       ; clk             ;
+;  left_out[12]  ; clk        ; 7.181 ; 7.181 ; Rise       ; clk             ;
+;  left_out[13]  ; clk        ; 6.901 ; 6.901 ; Rise       ; clk             ;
+;  left_out[14]  ; clk        ; 6.503 ; 6.503 ; Rise       ; clk             ;
+;  left_out[15]  ; clk        ; 7.194 ; 7.194 ; Rise       ; clk             ;
+; ram_addr[*]    ; clk        ; 6.512 ; 6.512 ; Rise       ; clk             ;
+;  ram_addr[0]   ; clk        ; 7.314 ; 7.314 ; Rise       ; clk             ;
+;  ram_addr[1]   ; clk        ; 7.286 ; 7.286 ; Rise       ; clk             ;
+;  ram_addr[2]   ; clk        ; 7.239 ; 7.239 ; Rise       ; clk             ;
+;  ram_addr[3]   ; clk        ; 7.656 ; 7.656 ; Rise       ; clk             ;
+;  ram_addr[4]   ; clk        ; 7.531 ; 7.531 ; Rise       ; clk             ;
+;  ram_addr[5]   ; clk        ; 7.672 ; 7.672 ; Rise       ; clk             ;
+;  ram_addr[6]   ; clk        ; 6.544 ; 6.544 ; Rise       ; clk             ;
+;  ram_addr[7]   ; clk        ; 7.541 ; 7.541 ; Rise       ; clk             ;
+;  ram_addr[8]   ; clk        ; 6.877 ; 6.877 ; Rise       ; clk             ;
+;  ram_addr[9]   ; clk        ; 6.856 ; 6.856 ; Rise       ; clk             ;
+;  ram_addr[10]  ; clk        ; 6.909 ; 6.909 ; Rise       ; clk             ;
+;  ram_addr[11]  ; clk        ; 7.142 ; 7.142 ; Rise       ; clk             ;
+;  ram_addr[12]  ; clk        ; 6.773 ; 6.773 ; Rise       ; clk             ;
+;  ram_addr[13]  ; clk        ; 6.512 ; 6.512 ; Rise       ; clk             ;
+;  ram_addr[14]  ; clk        ; 7.256 ; 7.256 ; Rise       ; clk             ;
+;  ram_addr[15]  ; clk        ; 6.543 ; 6.543 ; Rise       ; clk             ;
+;  ram_addr[16]  ; clk        ; 6.867 ; 6.867 ; Rise       ; clk             ;
+;  ram_addr[17]  ; clk        ; 7.278 ; 7.278 ; Rise       ; clk             ;
+; reg_addr[*]    ; clk        ; 7.109 ; 7.109 ; Rise       ; clk             ;
+;  reg_addr[0]   ; clk        ; 7.146 ; 7.146 ; Rise       ; clk             ;
+;  reg_addr[1]   ; clk        ; 7.169 ; 7.169 ; Rise       ; clk             ;
+;  reg_addr[2]   ; clk        ; 7.109 ; 7.109 ; Rise       ; clk             ;
+;  reg_addr[3]   ; clk        ; 7.183 ; 7.183 ; Rise       ; clk             ;
+; reg_data[*]    ; clk        ; 7.090 ; 7.090 ; Rise       ; clk             ;
+;  reg_data[0]   ; clk        ; 7.188 ; 7.188 ; Rise       ; clk             ;
+;  reg_data[1]   ; clk        ; 7.507 ; 7.507 ; Rise       ; clk             ;
+;  reg_data[2]   ; clk        ; 7.195 ; 7.195 ; Rise       ; clk             ;
+;  reg_data[3]   ; clk        ; 7.090 ; 7.090 ; Rise       ; clk             ;
+;  reg_data[4]   ; clk        ; 7.110 ; 7.110 ; Rise       ; clk             ;
+; right_out[*]   ; clk        ; 6.545 ; 6.545 ; Rise       ; clk             ;
+;  right_out[0]  ; clk        ; 7.588 ; 7.588 ; Rise       ; clk             ;
+;  right_out[1]  ; clk        ; 7.475 ; 7.475 ; Rise       ; clk             ;
+;  right_out[2]  ; clk        ; 7.473 ; 7.473 ; Rise       ; clk             ;
+;  right_out[3]  ; clk        ; 7.114 ; 7.114 ; Rise       ; clk             ;
+;  right_out[4]  ; clk        ; 7.490 ; 7.490 ; Rise       ; clk             ;
+;  right_out[5]  ; clk        ; 6.892 ; 6.892 ; Rise       ; clk             ;
+;  right_out[6]  ; clk        ; 6.571 ; 6.571 ; Rise       ; clk             ;
+;  right_out[7]  ; clk        ; 6.857 ; 6.857 ; Rise       ; clk             ;
+;  right_out[8]  ; clk        ; 6.909 ; 6.909 ; Rise       ; clk             ;
+;  right_out[9]  ; clk        ; 7.147 ; 7.147 ; Rise       ; clk             ;
+;  right_out[10] ; clk        ; 7.164 ; 7.164 ; Rise       ; clk             ;
+;  right_out[11] ; clk        ; 6.931 ; 6.931 ; Rise       ; clk             ;
+;  right_out[12] ; clk        ; 6.725 ; 6.725 ; Rise       ; clk             ;
+;  right_out[13] ; clk        ; 6.783 ; 6.783 ; Rise       ; clk             ;
+;  right_out[14] ; clk        ; 6.545 ; 6.545 ; Rise       ; clk             ;
+;  right_out[15] ; clk        ; 6.909 ; 6.909 ; Rise       ; clk             ;
++----------------+------------+-------+-------+------------+-----------------+
+
+
++--------------------------------+
+; Fast Model Setup Summary       ;
++-------+--------+---------------+
+; Clock ; Slack  ; End Point TNS ;
++-------+--------+---------------+
+; clk   ; -0.343 ; -7.933        ;
++-------+--------+---------------+
+
+
++-------------------------------+
+; Fast Model Hold Summary       ;
++-------+-------+---------------+
+; Clock ; Slack ; End Point TNS ;
++-------+-------+---------------+
+; clk   ; 0.215 ; 0.000         ;
++-------+-------+---------------+
+
+
+-------------------------------
+; Fast Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Fast Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Fast Model Minimum Pulse Width Summary ;
++-------+--------+-----------------------+
+; Clock ; Slack  ; End Point TNS         ;
++-------+--------+-----------------------+
+; clk   ; -1.380 ; -111.380              ;
++-------+--------+-----------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------+
+; Fast Model Setup: 'clk'                                                                                             ;
++--------+-----------------+--------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node       ; To Node            ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+-----------------+--------------------+--------------+-------------+--------------+------------+------------+
+; -0.343 ; ram_ptr[0]      ; ram_ptr[17]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.379      ;
+; -0.296 ; rom_ptr[3]      ; ram_ptr[9]         ; clk          ; clk         ; 1.000        ; 0.004      ; 1.332      ;
+; -0.296 ; rom_ptr[3]      ; ram_ptr[10]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.332      ;
+; -0.296 ; rom_ptr[3]      ; ram_ptr[11]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.332      ;
+; -0.296 ; rom_ptr[3]      ; ram_ptr[12]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.332      ;
+; -0.296 ; rom_ptr[3]      ; ram_ptr[13]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.332      ;
+; -0.296 ; rom_ptr[3]      ; ram_ptr[14]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.332      ;
+; -0.296 ; rom_ptr[3]      ; ram_ptr[15]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.332      ;
+; -0.296 ; rom_ptr[3]      ; ram_ptr[16]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.332      ;
+; -0.296 ; rom_ptr[3]      ; ram_ptr[17]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.332      ;
+; -0.290 ; rom_ptr[1]      ; ram_ptr[9]         ; clk          ; clk         ; 1.000        ; 0.004      ; 1.326      ;
+; -0.290 ; rom_ptr[1]      ; ram_ptr[10]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.326      ;
+; -0.290 ; rom_ptr[1]      ; ram_ptr[11]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.326      ;
+; -0.290 ; rom_ptr[1]      ; ram_ptr[12]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.326      ;
+; -0.290 ; rom_ptr[1]      ; ram_ptr[13]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.326      ;
+; -0.290 ; rom_ptr[1]      ; ram_ptr[14]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.326      ;
+; -0.290 ; rom_ptr[1]      ; ram_ptr[15]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.326      ;
+; -0.290 ; rom_ptr[1]      ; ram_ptr[16]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.326      ;
+; -0.290 ; rom_ptr[1]      ; ram_ptr[17]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.326      ;
+; -0.263 ; ram_ptr[1]      ; ram_ptr[17]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.299      ;
+; -0.249 ; ram_ptr[0]      ; ram_ptr[16]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.285      ;
+; -0.224 ; rom_ptr[2]      ; ram_ptr[9]         ; clk          ; clk         ; 1.000        ; 0.004      ; 1.260      ;
+; -0.224 ; rom_ptr[2]      ; ram_ptr[10]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.260      ;
+; -0.224 ; rom_ptr[2]      ; ram_ptr[11]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.260      ;
+; -0.224 ; rom_ptr[2]      ; ram_ptr[12]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.260      ;
+; -0.224 ; rom_ptr[2]      ; ram_ptr[13]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.260      ;
+; -0.224 ; rom_ptr[2]      ; ram_ptr[14]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.260      ;
+; -0.224 ; rom_ptr[2]      ; ram_ptr[15]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.260      ;
+; -0.224 ; rom_ptr[2]      ; ram_ptr[16]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.260      ;
+; -0.224 ; rom_ptr[2]      ; ram_ptr[17]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.260      ;
+; -0.215 ; ram_ptr[2]      ; ram_ptr[17]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.251      ;
+; -0.214 ; ram_ptr[0]      ; ram_ptr[15]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.250      ;
+; -0.193 ; ram_ptr[3]      ; ram_ptr[17]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.229      ;
+; -0.192 ; state.read_ram3 ; ram_ptr[9]         ; clk          ; clk         ; 1.000        ; 0.004      ; 1.228      ;
+; -0.192 ; state.read_ram3 ; ram_ptr[10]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.228      ;
+; -0.192 ; state.read_ram3 ; ram_ptr[11]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.228      ;
+; -0.192 ; state.read_ram3 ; ram_ptr[12]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.228      ;
+; -0.192 ; state.read_ram3 ; ram_ptr[13]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.228      ;
+; -0.192 ; state.read_ram3 ; ram_ptr[14]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.228      ;
+; -0.192 ; state.read_ram3 ; ram_ptr[15]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.228      ;
+; -0.192 ; state.read_ram3 ; ram_ptr[16]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.228      ;
+; -0.192 ; state.read_ram3 ; ram_ptr[17]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.228      ;
+; -0.179 ; ram_ptr[0]      ; ram_ptr[14]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.215      ;
+; -0.178 ; rom_ptr[0]      ; data_reg[9]        ; clk          ; clk         ; 1.000        ; -0.001     ; 1.209      ;
+; -0.175 ; state.read_ram3 ; left_out[5]~reg0   ; clk          ; clk         ; 1.000        ; -0.005     ; 1.202      ;
+; -0.175 ; state.read_ram3 ; left_out[7]~reg0   ; clk          ; clk         ; 1.000        ; -0.005     ; 1.202      ;
+; -0.175 ; state.read_ram3 ; left_out[13]~reg0  ; clk          ; clk         ; 1.000        ; -0.005     ; 1.202      ;
+; -0.175 ; state.read_ram3 ; left_out[14]~reg0  ; clk          ; clk         ; 1.000        ; -0.005     ; 1.202      ;
+; -0.175 ; state.read_ram3 ; right_out[5]~reg0  ; clk          ; clk         ; 1.000        ; -0.005     ; 1.202      ;
+; -0.175 ; state.read_ram3 ; right_out[7]~reg0  ; clk          ; clk         ; 1.000        ; -0.005     ; 1.202      ;
+; -0.175 ; state.read_ram3 ; right_out[13]~reg0 ; clk          ; clk         ; 1.000        ; -0.005     ; 1.202      ;
+; -0.175 ; state.read_ram3 ; right_out[14]~reg0 ; clk          ; clk         ; 1.000        ; -0.005     ; 1.202      ;
+; -0.169 ; ram_ptr[1]      ; ram_ptr[16]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.205      ;
+; -0.167 ; rom_ptr[0]      ; ram_ptr[9]         ; clk          ; clk         ; 1.000        ; 0.004      ; 1.203      ;
+; -0.167 ; rom_ptr[0]      ; ram_ptr[10]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.203      ;
+; -0.167 ; rom_ptr[0]      ; ram_ptr[11]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.203      ;
+; -0.167 ; rom_ptr[0]      ; ram_ptr[12]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.203      ;
+; -0.167 ; rom_ptr[0]      ; ram_ptr[13]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.203      ;
+; -0.167 ; rom_ptr[0]      ; ram_ptr[14]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.203      ;
+; -0.167 ; rom_ptr[0]      ; ram_ptr[15]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.203      ;
+; -0.167 ; rom_ptr[0]      ; ram_ptr[16]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.203      ;
+; -0.167 ; rom_ptr[0]      ; ram_ptr[17]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.203      ;
+; -0.146 ; ram_ptr[4]      ; ram_ptr[17]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.182      ;
+; -0.144 ; ram_ptr[0]      ; ram_ptr[13]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.180      ;
+; -0.134 ; ram_ptr[1]      ; ram_ptr[15]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.170      ;
+; -0.128 ; state.read_ram3 ; left_out[1]~reg0   ; clk          ; clk         ; 1.000        ; 0.009      ; 1.169      ;
+; -0.128 ; state.read_ram3 ; left_out[2]~reg0   ; clk          ; clk         ; 1.000        ; 0.009      ; 1.169      ;
+; -0.128 ; state.read_ram3 ; left_out[4]~reg0   ; clk          ; clk         ; 1.000        ; 0.009      ; 1.169      ;
+; -0.128 ; state.read_ram3 ; left_out[10]~reg0  ; clk          ; clk         ; 1.000        ; 0.009      ; 1.169      ;
+; -0.128 ; state.read_ram3 ; left_out[11]~reg0  ; clk          ; clk         ; 1.000        ; 0.009      ; 1.169      ;
+; -0.128 ; state.read_ram3 ; right_out[1]~reg0  ; clk          ; clk         ; 1.000        ; 0.009      ; 1.169      ;
+; -0.128 ; state.read_ram3 ; right_out[2]~reg0  ; clk          ; clk         ; 1.000        ; 0.009      ; 1.169      ;
+; -0.128 ; state.read_ram3 ; right_out[4]~reg0  ; clk          ; clk         ; 1.000        ; 0.009      ; 1.169      ;
+; -0.128 ; state.read_ram3 ; right_out[10]~reg0 ; clk          ; clk         ; 1.000        ; 0.009      ; 1.169      ;
+; -0.128 ; state.read_ram3 ; right_out[11]~reg0 ; clk          ; clk         ; 1.000        ; 0.009      ; 1.169      ;
+; -0.127 ; state.read_ram2 ; data_reg[5]        ; clk          ; clk         ; 1.000        ; -0.005     ; 1.154      ;
+; -0.127 ; state.read_ram2 ; data_reg[7]        ; clk          ; clk         ; 1.000        ; -0.005     ; 1.154      ;
+; -0.127 ; state.read_ram2 ; data_reg[13]       ; clk          ; clk         ; 1.000        ; -0.005     ; 1.154      ;
+; -0.127 ; state.read_ram2 ; data_reg[14]       ; clk          ; clk         ; 1.000        ; -0.005     ; 1.154      ;
+; -0.127 ; state.config1   ; ram_ptr[9]         ; clk          ; clk         ; 1.000        ; 0.004      ; 1.163      ;
+; -0.127 ; state.config1   ; ram_ptr[10]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.163      ;
+; -0.127 ; state.config1   ; ram_ptr[11]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.163      ;
+; -0.127 ; state.config1   ; ram_ptr[12]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.163      ;
+; -0.127 ; state.config1   ; ram_ptr[13]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.163      ;
+; -0.127 ; state.config1   ; ram_ptr[14]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.163      ;
+; -0.127 ; state.config1   ; ram_ptr[15]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.163      ;
+; -0.127 ; state.config1   ; ram_ptr[16]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.163      ;
+; -0.127 ; state.config1   ; ram_ptr[17]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.163      ;
+; -0.124 ; ram_ptr[5]      ; ram_ptr[17]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.160      ;
+; -0.123 ; left_right_1    ; ram_addr[4]~reg0   ; clk          ; clk         ; 1.000        ; 0.004      ; 1.159      ;
+; -0.123 ; left_right_1    ; ram_addr[7]~reg0   ; clk          ; clk         ; 1.000        ; 0.004      ; 1.159      ;
+; -0.121 ; ram_ptr[2]      ; ram_ptr[16]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.157      ;
+; -0.109 ; ram_ptr[0]      ; ram_ptr[12]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.145      ;
+; -0.099 ; ram_ptr[3]      ; ram_ptr[16]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.135      ;
+; -0.099 ; ram_ptr[1]      ; ram_ptr[14]        ; clk          ; clk         ; 1.000        ; 0.004      ; 1.135      ;
+; -0.096 ; rom_ptr[3]      ; ram_ptr[0]         ; clk          ; clk         ; 1.000        ; 0.000      ; 1.128      ;
+; -0.096 ; rom_ptr[3]      ; ram_ptr[1]         ; clk          ; clk         ; 1.000        ; 0.000      ; 1.128      ;
+; -0.096 ; rom_ptr[3]      ; ram_ptr[2]         ; clk          ; clk         ; 1.000        ; 0.000      ; 1.128      ;
+; -0.096 ; rom_ptr[3]      ; ram_ptr[3]         ; clk          ; clk         ; 1.000        ; 0.000      ; 1.128      ;
+; -0.096 ; rom_ptr[3]      ; ram_ptr[4]         ; clk          ; clk         ; 1.000        ; 0.000      ; 1.128      ;
++--------+-----------------+--------------------+--------------+-------------+--------------+------------+------------+
+
+
++---------------------------------------------------------------------------------------------------------------------+
+; Fast Model Hold: 'clk'                                                                                              ;
++-------+------------------+--------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node        ; To Node            ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+------------------+--------------------+--------------+-------------+--------------+------------+------------+
+; 0.215 ; state.idle       ; state.idle         ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; rom_ptr[0]       ; rom_ptr[0]         ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; rom_ptr[2]       ; rom_ptr[2]         ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; rom_ptr[3]       ; rom_ptr[3]         ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; state.wait0      ; state.wait0        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; state.wait1      ; state.wait1        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; rom_ptr[1]       ; rom_ptr[1]         ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; left_right_1     ; left_right_1       ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; data_reg[5]      ; data_reg[5]        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; data_reg[6]      ; data_reg[6]        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; data_reg[7]      ; data_reg[7]        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; data_reg[8]      ; data_reg[8]        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; data_reg[13]     ; data_reg[13]       ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; data_reg[14]     ; data_reg[14]       ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; data_reg[15]     ; data_reg[15]       ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; codec_start~reg0 ; codec_start~reg0   ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; CE~reg0          ; CE~reg0            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; LB~reg0          ; LB~reg0            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.240 ; data_reg[8]      ; left_out[8]~reg0   ; clk          ; clk         ; 0.000        ; 0.000      ; 0.392      ;
+; 0.241 ; data_reg[6]      ; left_out[6]~reg0   ; clk          ; clk         ; 0.000        ; 0.000      ; 0.393      ;
+; 0.241 ; data_reg[15]     ; left_out[15]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.393      ;
+; 0.241 ; data_reg[5]      ; right_out[5]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.393      ;
+; 0.241 ; data_reg[6]      ; right_out[6]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.393      ;
+; 0.241 ; data_reg[8]      ; right_out[8]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.393      ;
+; 0.241 ; data_reg[15]     ; right_out[15]~reg0 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.393      ;
+; 0.242 ; data_reg[5]      ; left_out[5]~reg0   ; clk          ; clk         ; 0.000        ; 0.000      ; 0.394      ;
+; 0.242 ; data_reg[9]      ; right_out[9]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.394      ;
+; 0.243 ; data_reg[9]      ; left_out[9]~reg0   ; clk          ; clk         ; 0.000        ; 0.000      ; 0.395      ;
+; 0.245 ; state.idle       ; state.config0      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.397      ;
+; 0.245 ; data_reg[14]     ; left_out[14]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.397      ;
+; 0.245 ; data_reg[7]      ; right_out[7]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.397      ;
+; 0.248 ; data_reg[7]      ; left_out[7]~reg0   ; clk          ; clk         ; 0.000        ; 0.000      ; 0.400      ;
+; 0.249 ; data_reg[14]     ; right_out[14]~reg0 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.401      ;
+; 0.249 ; state.config0    ; codec_start~reg0   ; clk          ; clk         ; 0.000        ; 0.000      ; 0.401      ;
+; 0.256 ; state.read_ram0  ; left_right_1       ; clk          ; clk         ; 0.000        ; 0.000      ; 0.408      ;
+; 0.260 ; state.read_ram0  ; state.read_ram1    ; clk          ; clk         ; 0.000        ; 0.000      ; 0.412      ;
+; 0.263 ; state.idle       ; CE~reg0            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.415      ;
+; 0.302 ; state.config1    ; state.config0      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.454      ;
+; 0.313 ; ram_ptr[16]      ; ram_addr[16]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.465      ;
+; 0.317 ; data_reg[0]      ; left_out[0]~reg0   ; clk          ; clk         ; 0.000        ; -0.001     ; 0.468      ;
+; 0.317 ; data_reg[13]     ; right_out[13]~reg0 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.469      ;
+; 0.318 ; data_reg[0]      ; right_out[0]~reg0  ; clk          ; clk         ; 0.000        ; -0.001     ; 0.469      ;
+; 0.319 ; data_reg[13]     ; left_out[13]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.471      ;
+; 0.323 ; ram_ptr[15]      ; ram_addr[15]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.475      ;
+; 0.323 ; ram_ptr[17]      ; ram_addr[17]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.475      ;
+; 0.324 ; state.wait1      ; state.config1      ; clk          ; clk         ; 0.000        ; 0.000      ; 0.476      ;
+; 0.326 ; ram_ptr[13]      ; ram_addr[13]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.478      ;
+; 0.328 ; data_reg[3]      ; right_out[3]~reg0  ; clk          ; clk         ; 0.000        ; -0.001     ; 0.479      ;
+; 0.328 ; ram_ptr[10]      ; ram_addr[10]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.480      ;
+; 0.328 ; ram_ptr[14]      ; ram_addr[14]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.480      ;
+; 0.329 ; state.read_ram1  ; state.read_ram2    ; clk          ; clk         ; 0.000        ; 0.000      ; 0.481      ;
+; 0.331 ; data_reg[3]      ; left_out[3]~reg0   ; clk          ; clk         ; 0.000        ; -0.001     ; 0.482      ;
+; 0.335 ; rom_ptr[1]       ; rom_ptr[2]         ; clk          ; clk         ; 0.000        ; 0.000      ; 0.487      ;
+; 0.336 ; rom_ptr[1]       ; rom_ptr[3]         ; clk          ; clk         ; 0.000        ; 0.000      ; 0.488      ;
+; 0.355 ; ram_ptr[10]      ; ram_ptr[10]        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.507      ;
+; 0.357 ; ram_ptr[9]       ; ram_ptr[9]         ; clk          ; clk         ; 0.000        ; 0.000      ; 0.509      ;
+; 0.360 ; ram_ptr[2]       ; ram_ptr[2]         ; clk          ; clk         ; 0.000        ; 0.000      ; 0.512      ;
+; 0.360 ; ram_ptr[11]      ; ram_ptr[11]        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.512      ;
+; 0.361 ; ram_ptr[4]       ; ram_ptr[4]         ; clk          ; clk         ; 0.000        ; 0.000      ; 0.513      ;
+; 0.361 ; ram_ptr[6]       ; ram_ptr[6]         ; clk          ; clk         ; 0.000        ; 0.000      ; 0.513      ;
+; 0.361 ; ram_ptr[7]       ; ram_ptr[7]         ; clk          ; clk         ; 0.000        ; 0.000      ; 0.513      ;
+; 0.361 ; ram_ptr[8]       ; ram_ptr[8]         ; clk          ; clk         ; 0.000        ; 0.000      ; 0.513      ;
+; 0.361 ; ram_ptr[13]      ; ram_ptr[13]        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.513      ;
+; 0.361 ; ram_ptr[16]      ; ram_ptr[16]        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.513      ;
+; 0.363 ; ram_ptr[0]       ; ram_ptr[0]         ; clk          ; clk         ; 0.000        ; 0.000      ; 0.515      ;
+; 0.364 ; state.wait0      ; state.wait1        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.516      ;
+; 0.364 ; state.wait1      ; codec_start~reg0   ; clk          ; clk         ; 0.000        ; 0.000      ; 0.516      ;
+; 0.366 ; state.config1    ; state.read_ram0    ; clk          ; clk         ; 0.000        ; 0.000      ; 0.518      ;
+; 0.366 ; ram_ptr[17]      ; ram_ptr[17]        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.518      ;
+; 0.370 ; state.read_ram1  ; LB~reg0            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.522      ;
+; 0.371 ; ram_ptr[1]       ; ram_ptr[1]         ; clk          ; clk         ; 0.000        ; 0.000      ; 0.523      ;
+; 0.371 ; ram_ptr[3]       ; ram_ptr[3]         ; clk          ; clk         ; 0.000        ; 0.000      ; 0.523      ;
+; 0.371 ; ram_ptr[12]      ; ram_ptr[12]        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.523      ;
+; 0.372 ; ram_ptr[5]       ; ram_ptr[5]         ; clk          ; clk         ; 0.000        ; 0.000      ; 0.524      ;
+; 0.372 ; ram_ptr[14]      ; ram_ptr[14]        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.524      ;
+; 0.372 ; ram_ptr[15]      ; ram_ptr[15]        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.524      ;
+; 0.376 ; state.config0    ; state.wait0        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.528      ;
+; 0.381 ; state.read_ram3  ; state.read_ram0    ; clk          ; clk         ; 0.000        ; 0.000      ; 0.533      ;
+; 0.383 ; rom_ptr[0]       ; reg_data[3]~reg0   ; clk          ; clk         ; 0.000        ; 0.000      ; 0.535      ;
+; 0.392 ; left_right_1     ; state.read_ram1    ; clk          ; clk         ; 0.000        ; 0.000      ; 0.544      ;
+; 0.407 ; ram_ptr[11]      ; ram_addr[11]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.559      ;
+; 0.411 ; ram_ptr[12]      ; ram_addr[12]~reg0  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.563      ;
+; 0.417 ; rom_ptr[2]       ; reg_addr[0]~reg0   ; clk          ; clk         ; 0.000        ; 0.000      ; 0.569      ;
+; 0.422 ; rom_ptr[3]       ; reg_addr[2]~reg0   ; clk          ; clk         ; 0.000        ; 0.000      ; 0.574      ;
+; 0.422 ; rom_ptr[3]       ; reg_addr[3]~reg0   ; clk          ; clk         ; 0.000        ; 0.000      ; 0.574      ;
+; 0.423 ; state.read_ram0  ; state.read_ram0    ; clk          ; clk         ; 0.000        ; 0.000      ; 0.575      ;
+; 0.423 ; rom_ptr[3]       ; reg_data[3]~reg0   ; clk          ; clk         ; 0.000        ; 0.000      ; 0.575      ;
+; 0.439 ; rom_ptr[2]       ; data_reg[0]        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.591      ;
+; 0.440 ; ram_ptr[2]       ; ram_addr[2]~reg0   ; clk          ; clk         ; 0.000        ; 0.004      ; 0.596      ;
+; 0.440 ; ram_ptr[6]       ; ram_addr[6]~reg0   ; clk          ; clk         ; 0.000        ; 0.004      ; 0.596      ;
+; 0.441 ; rom_ptr[2]       ; reg_addr[2]~reg0   ; clk          ; clk         ; 0.000        ; 0.000      ; 0.593      ;
+; 0.441 ; rom_ptr[2]       ; reg_addr[3]~reg0   ; clk          ; clk         ; 0.000        ; 0.000      ; 0.593      ;
+; 0.442 ; ram_ptr[4]       ; ram_addr[4]~reg0   ; clk          ; clk         ; 0.000        ; 0.004      ; 0.598      ;
+; 0.449 ; ram_ptr[7]       ; ram_addr[7]~reg0   ; clk          ; clk         ; 0.000        ; 0.004      ; 0.605      ;
+; 0.450 ; state.read_ram3  ; LB~reg0            ; clk          ; clk         ; 0.000        ; 0.000      ; 0.602      ;
+; 0.456 ; rom_ptr[2]       ; rom_ptr[3]         ; clk          ; clk         ; 0.000        ; 0.000      ; 0.608      ;
+; 0.462 ; rom_ptr[0]       ; rom_ptr[1]         ; clk          ; clk         ; 0.000        ; 0.000      ; 0.614      ;
+; 0.464 ; rom_ptr[0]       ; rom_ptr[2]         ; clk          ; clk         ; 0.000        ; 0.000      ; 0.616      ;
+; 0.464 ; rom_ptr[0]       ; rom_ptr[3]         ; clk          ; clk         ; 0.000        ; 0.000      ; 0.616      ;
+; 0.485 ; rom_ptr[3]       ; data_reg[3]        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.637      ;
++-------+------------------+--------------------+--------------+-------------+--------------+------------+------------+
+
+
++----------------------------------------------------------------------------------------------------+
+; Fast Model Minimum Pulse Width: 'clk'                                                              ;
++--------+--------------+----------------+------------------+-------+------------+-------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock ; Clock Edge ; Target            ;
++--------+--------------+----------------+------------------+-------+------------+-------------------+
+; -1.380 ; 1.000        ; 2.380          ; Port Rate        ; clk   ; Rise       ; clk               ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; CE~reg0           ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; CE~reg0           ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; LB~reg0           ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; LB~reg0           ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; codec_start~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; codec_start~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; data_reg[0]       ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[0]       ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; data_reg[10]      ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[10]      ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; data_reg[11]      ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[11]      ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; data_reg[12]      ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[12]      ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; data_reg[13]      ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[13]      ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; data_reg[14]      ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[14]      ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; data_reg[15]      ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[15]      ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; data_reg[1]       ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[1]       ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; data_reg[2]       ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[2]       ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; data_reg[3]       ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[3]       ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; data_reg[4]       ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[4]       ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; data_reg[5]       ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[5]       ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; data_reg[6]       ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[6]       ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; data_reg[7]       ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[7]       ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; data_reg[8]       ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[8]       ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; data_reg[9]       ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; data_reg[9]       ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_out[0]~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_out[0]~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_out[10]~reg0 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_out[10]~reg0 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_out[11]~reg0 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_out[11]~reg0 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_out[12]~reg0 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_out[12]~reg0 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_out[13]~reg0 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_out[13]~reg0 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_out[14]~reg0 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_out[14]~reg0 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_out[15]~reg0 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_out[15]~reg0 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_out[1]~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_out[1]~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_out[2]~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_out[2]~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_out[3]~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_out[3]~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_out[4]~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_out[4]~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_out[5]~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_out[5]~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_out[6]~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_out[6]~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_out[7]~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_out[7]~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_out[8]~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_out[8]~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_out[9]~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_out[9]~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; left_right_1      ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; left_right_1      ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ram_addr[0]~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; ram_addr[0]~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ram_addr[10]~reg0 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; ram_addr[10]~reg0 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ram_addr[11]~reg0 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; ram_addr[11]~reg0 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ram_addr[12]~reg0 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; ram_addr[12]~reg0 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ram_addr[13]~reg0 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; ram_addr[13]~reg0 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ram_addr[14]~reg0 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; ram_addr[14]~reg0 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ram_addr[15]~reg0 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; ram_addr[15]~reg0 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ram_addr[16]~reg0 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; ram_addr[16]~reg0 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ram_addr[17]~reg0 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; ram_addr[17]~reg0 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ram_addr[1]~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; ram_addr[1]~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ram_addr[2]~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; ram_addr[2]~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ram_addr[3]~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; ram_addr[3]~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ram_addr[4]~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; ram_addr[4]~reg0  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ram_addr[5]~reg0  ;
++--------+--------------+----------------+------------------+-------+------------+-------------------+
+
+
++-----------------------------------------------------------------------------+
+; Setup Times                                                                 ;
++---------------+------------+--------+--------+------------+-----------------+
+; Data Port     ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++---------------+------------+--------+--------+------------+-----------------+
+; codec_idle    ; clk        ; -0.711 ; -0.711 ; Rise       ; clk             ;
+; left_right    ; clk        ; -0.137 ; -0.137 ; Rise       ; clk             ;
+; play          ; clk        ; 1.718  ; 1.718  ; Rise       ; clk             ;
+; ram_data[*]   ; clk        ; 1.937  ; 1.937  ; Rise       ; clk             ;
+;  ram_data[0]  ; clk        ; 1.899  ; 1.899  ; Rise       ; clk             ;
+;  ram_data[1]  ; clk        ; 1.580  ; 1.580  ; Rise       ; clk             ;
+;  ram_data[2]  ; clk        ; 1.859  ; 1.859  ; Rise       ; clk             ;
+;  ram_data[3]  ; clk        ; 1.768  ; 1.768  ; Rise       ; clk             ;
+;  ram_data[4]  ; clk        ; 1.937  ; 1.937  ; Rise       ; clk             ;
+;  ram_data[5]  ; clk        ; 1.783  ; 1.783  ; Rise       ; clk             ;
+;  ram_data[6]  ; clk        ; 1.496  ; 1.496  ; Rise       ; clk             ;
+;  ram_data[7]  ; clk        ; 1.673  ; 1.673  ; Rise       ; clk             ;
+;  ram_data[8]  ; clk        ; 1.677  ; 1.677  ; Rise       ; clk             ;
+;  ram_data[9]  ; clk        ; 1.921  ; 1.921  ; Rise       ; clk             ;
+;  ram_data[10] ; clk        ; 1.673  ; 1.673  ; Rise       ; clk             ;
+;  ram_data[11] ; clk        ; 1.799  ; 1.799  ; Rise       ; clk             ;
+;  ram_data[12] ; clk        ; 1.833  ; 1.833  ; Rise       ; clk             ;
+;  ram_data[13] ; clk        ; 1.648  ; 1.648  ; Rise       ; clk             ;
+;  ram_data[14] ; clk        ; 1.777  ; 1.777  ; Rise       ; clk             ;
+;  ram_data[15] ; clk        ; 1.507  ; 1.507  ; Rise       ; clk             ;
+; rst           ; clk        ; 0.812  ; 0.812  ; Rise       ; clk             ;
++---------------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------------+
+; Hold Times                                                                  ;
++---------------+------------+--------+--------+------------+-----------------+
+; Data Port     ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++---------------+------------+--------+--------+------------+-----------------+
+; codec_idle    ; clk        ; 0.959  ; 0.959  ; Rise       ; clk             ;
+; left_right    ; clk        ; 0.867  ; 0.867  ; Rise       ; clk             ;
+; play          ; clk        ; -1.477 ; -1.477 ; Rise       ; clk             ;
+; ram_data[*]   ; clk        ; -1.376 ; -1.376 ; Rise       ; clk             ;
+;  ram_data[0]  ; clk        ; -1.779 ; -1.779 ; Rise       ; clk             ;
+;  ram_data[1]  ; clk        ; -1.460 ; -1.460 ; Rise       ; clk             ;
+;  ram_data[2]  ; clk        ; -1.739 ; -1.739 ; Rise       ; clk             ;
+;  ram_data[3]  ; clk        ; -1.648 ; -1.648 ; Rise       ; clk             ;
+;  ram_data[4]  ; clk        ; -1.817 ; -1.817 ; Rise       ; clk             ;
+;  ram_data[5]  ; clk        ; -1.663 ; -1.663 ; Rise       ; clk             ;
+;  ram_data[6]  ; clk        ; -1.376 ; -1.376 ; Rise       ; clk             ;
+;  ram_data[7]  ; clk        ; -1.553 ; -1.553 ; Rise       ; clk             ;
+;  ram_data[8]  ; clk        ; -1.557 ; -1.557 ; Rise       ; clk             ;
+;  ram_data[9]  ; clk        ; -1.801 ; -1.801 ; Rise       ; clk             ;
+;  ram_data[10] ; clk        ; -1.553 ; -1.553 ; Rise       ; clk             ;
+;  ram_data[11] ; clk        ; -1.679 ; -1.679 ; Rise       ; clk             ;
+;  ram_data[12] ; clk        ; -1.713 ; -1.713 ; Rise       ; clk             ;
+;  ram_data[13] ; clk        ; -1.528 ; -1.528 ; Rise       ; clk             ;
+;  ram_data[14] ; clk        ; -1.657 ; -1.657 ; Rise       ; clk             ;
+;  ram_data[15] ; clk        ; -1.387 ; -1.387 ; Rise       ; clk             ;
+; rst           ; clk        ; -0.178 ; -0.178 ; Rise       ; clk             ;
++---------------+------------+--------+--------+------------+-----------------+
+
+
++----------------------------------------------------------------------------+
+; Clock to Output Times                                                      ;
++----------------+------------+-------+-------+------------+-----------------+
+; Data Port      ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++----------------+------------+-------+-------+------------+-----------------+
+; CE             ; clk        ; 3.584 ; 3.584 ; Rise       ; clk             ;
+; LB             ; clk        ; 3.885 ; 3.885 ; Rise       ; clk             ;
+; OE             ; clk        ; 3.895 ; 3.895 ; Rise       ; clk             ;
+; UB             ; clk        ; 3.885 ; 3.885 ; Rise       ; clk             ;
+; codec_start    ; clk        ; 3.561 ; 3.561 ; Rise       ; clk             ;
+; left_out[*]    ; clk        ; 3.975 ; 3.975 ; Rise       ; clk             ;
+;  left_out[0]   ; clk        ; 3.975 ; 3.975 ; Rise       ; clk             ;
+;  left_out[1]   ; clk        ; 3.794 ; 3.794 ; Rise       ; clk             ;
+;  left_out[2]   ; clk        ; 3.796 ; 3.796 ; Rise       ; clk             ;
+;  left_out[3]   ; clk        ; 3.966 ; 3.966 ; Rise       ; clk             ;
+;  left_out[4]   ; clk        ; 3.803 ; 3.803 ; Rise       ; clk             ;
+;  left_out[5]   ; clk        ; 3.578 ; 3.578 ; Rise       ; clk             ;
+;  left_out[6]   ; clk        ; 3.589 ; 3.589 ; Rise       ; clk             ;
+;  left_out[7]   ; clk        ; 3.743 ; 3.743 ; Rise       ; clk             ;
+;  left_out[8]   ; clk        ; 3.804 ; 3.804 ; Rise       ; clk             ;
+;  left_out[9]   ; clk        ; 3.828 ; 3.828 ; Rise       ; clk             ;
+;  left_out[10]  ; clk        ; 3.871 ; 3.871 ; Rise       ; clk             ;
+;  left_out[11]  ; clk        ; 3.882 ; 3.882 ; Rise       ; clk             ;
+;  left_out[12]  ; clk        ; 3.885 ; 3.885 ; Rise       ; clk             ;
+;  left_out[13]  ; clk        ; 3.746 ; 3.746 ; Rise       ; clk             ;
+;  left_out[14]  ; clk        ; 3.558 ; 3.558 ; Rise       ; clk             ;
+;  left_out[15]  ; clk        ; 3.901 ; 3.901 ; Rise       ; clk             ;
+; ram_addr[*]    ; clk        ; 4.085 ; 4.085 ; Rise       ; clk             ;
+;  ram_addr[0]   ; clk        ; 3.926 ; 3.926 ; Rise       ; clk             ;
+;  ram_addr[1]   ; clk        ; 3.908 ; 3.908 ; Rise       ; clk             ;
+;  ram_addr[2]   ; clk        ; 3.872 ; 3.872 ; Rise       ; clk             ;
+;  ram_addr[3]   ; clk        ; 4.069 ; 4.069 ; Rise       ; clk             ;
+;  ram_addr[4]   ; clk        ; 3.999 ; 3.999 ; Rise       ; clk             ;
+;  ram_addr[5]   ; clk        ; 4.085 ; 4.085 ; Rise       ; clk             ;
+;  ram_addr[6]   ; clk        ; 3.588 ; 3.588 ; Rise       ; clk             ;
+;  ram_addr[7]   ; clk        ; 4.007 ; 4.007 ; Rise       ; clk             ;
+;  ram_addr[8]   ; clk        ; 3.716 ; 3.716 ; Rise       ; clk             ;
+;  ram_addr[9]   ; clk        ; 3.702 ; 3.702 ; Rise       ; clk             ;
+;  ram_addr[10]  ; clk        ; 3.736 ; 3.736 ; Rise       ; clk             ;
+;  ram_addr[11]  ; clk        ; 3.818 ; 3.818 ; Rise       ; clk             ;
+;  ram_addr[12]  ; clk        ; 3.672 ; 3.672 ; Rise       ; clk             ;
+;  ram_addr[13]  ; clk        ; 3.567 ; 3.567 ; Rise       ; clk             ;
+;  ram_addr[14]  ; clk        ; 3.884 ; 3.884 ; Rise       ; clk             ;
+;  ram_addr[15]  ; clk        ; 3.588 ; 3.588 ; Rise       ; clk             ;
+;  ram_addr[16]  ; clk        ; 3.712 ; 3.712 ; Rise       ; clk             ;
+;  ram_addr[17]  ; clk        ; 3.897 ; 3.897 ; Rise       ; clk             ;
+; reg_addr[*]    ; clk        ; 3.850 ; 3.850 ; Rise       ; clk             ;
+;  reg_addr[0]   ; clk        ; 3.813 ; 3.813 ; Rise       ; clk             ;
+;  reg_addr[1]   ; clk        ; 3.838 ; 3.838 ; Rise       ; clk             ;
+;  reg_addr[2]   ; clk        ; 3.794 ; 3.794 ; Rise       ; clk             ;
+;  reg_addr[3]   ; clk        ; 3.850 ; 3.850 ; Rise       ; clk             ;
+; reg_data[*]    ; clk        ; 3.966 ; 3.966 ; Rise       ; clk             ;
+;  reg_data[0]   ; clk        ; 3.854 ; 3.854 ; Rise       ; clk             ;
+;  reg_data[1]   ; clk        ; 3.966 ; 3.966 ; Rise       ; clk             ;
+;  reg_data[2]   ; clk        ; 3.839 ; 3.839 ; Rise       ; clk             ;
+;  reg_data[3]   ; clk        ; 3.781 ; 3.781 ; Rise       ; clk             ;
+;  reg_data[4]   ; clk        ; 3.795 ; 3.795 ; Rise       ; clk             ;
+; right_out[*]   ; clk        ; 4.062 ; 4.062 ; Rise       ; clk             ;
+;  right_out[0]  ; clk        ; 4.062 ; 4.062 ; Rise       ; clk             ;
+;  right_out[1]  ; clk        ; 3.992 ; 3.992 ; Rise       ; clk             ;
+;  right_out[2]  ; clk        ; 3.994 ; 3.994 ; Rise       ; clk             ;
+;  right_out[3]  ; clk        ; 3.792 ; 3.792 ; Rise       ; clk             ;
+;  right_out[4]  ; clk        ; 4.007 ; 4.007 ; Rise       ; clk             ;
+;  right_out[5]  ; clk        ; 3.741 ; 3.741 ; Rise       ; clk             ;
+;  right_out[6]  ; clk        ; 3.614 ; 3.614 ; Rise       ; clk             ;
+;  right_out[7]  ; clk        ; 3.709 ; 3.709 ; Rise       ; clk             ;
+;  right_out[8]  ; clk        ; 3.785 ; 3.785 ; Rise       ; clk             ;
+;  right_out[9]  ; clk        ; 3.823 ; 3.823 ; Rise       ; clk             ;
+;  right_out[10] ; clk        ; 3.870 ; 3.870 ; Rise       ; clk             ;
+;  right_out[11] ; clk        ; 3.806 ; 3.806 ; Rise       ; clk             ;
+;  right_out[12] ; clk        ; 3.724 ; 3.724 ; Rise       ; clk             ;
+;  right_out[13] ; clk        ; 3.683 ; 3.683 ; Rise       ; clk             ;
+;  right_out[14] ; clk        ; 3.589 ; 3.589 ; Rise       ; clk             ;
+;  right_out[15] ; clk        ; 3.784 ; 3.784 ; Rise       ; clk             ;
++----------------+------------+-------+-------+------------+-----------------+
+
+
++----------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                              ;
++----------------+------------+-------+-------+------------+-----------------+
+; Data Port      ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++----------------+------------+-------+-------+------------+-----------------+
+; CE             ; clk        ; 3.584 ; 3.584 ; Rise       ; clk             ;
+; LB             ; clk        ; 3.885 ; 3.885 ; Rise       ; clk             ;
+; OE             ; clk        ; 3.895 ; 3.895 ; Rise       ; clk             ;
+; UB             ; clk        ; 3.885 ; 3.885 ; Rise       ; clk             ;
+; codec_start    ; clk        ; 3.561 ; 3.561 ; Rise       ; clk             ;
+; left_out[*]    ; clk        ; 3.558 ; 3.558 ; Rise       ; clk             ;
+;  left_out[0]   ; clk        ; 3.975 ; 3.975 ; Rise       ; clk             ;
+;  left_out[1]   ; clk        ; 3.794 ; 3.794 ; Rise       ; clk             ;
+;  left_out[2]   ; clk        ; 3.796 ; 3.796 ; Rise       ; clk             ;
+;  left_out[3]   ; clk        ; 3.966 ; 3.966 ; Rise       ; clk             ;
+;  left_out[4]   ; clk        ; 3.803 ; 3.803 ; Rise       ; clk             ;
+;  left_out[5]   ; clk        ; 3.578 ; 3.578 ; Rise       ; clk             ;
+;  left_out[6]   ; clk        ; 3.589 ; 3.589 ; Rise       ; clk             ;
+;  left_out[7]   ; clk        ; 3.743 ; 3.743 ; Rise       ; clk             ;
+;  left_out[8]   ; clk        ; 3.804 ; 3.804 ; Rise       ; clk             ;
+;  left_out[9]   ; clk        ; 3.828 ; 3.828 ; Rise       ; clk             ;
+;  left_out[10]  ; clk        ; 3.871 ; 3.871 ; Rise       ; clk             ;
+;  left_out[11]  ; clk        ; 3.882 ; 3.882 ; Rise       ; clk             ;
+;  left_out[12]  ; clk        ; 3.885 ; 3.885 ; Rise       ; clk             ;
+;  left_out[13]  ; clk        ; 3.746 ; 3.746 ; Rise       ; clk             ;
+;  left_out[14]  ; clk        ; 3.558 ; 3.558 ; Rise       ; clk             ;
+;  left_out[15]  ; clk        ; 3.901 ; 3.901 ; Rise       ; clk             ;
+; ram_addr[*]    ; clk        ; 3.567 ; 3.567 ; Rise       ; clk             ;
+;  ram_addr[0]   ; clk        ; 3.926 ; 3.926 ; Rise       ; clk             ;
+;  ram_addr[1]   ; clk        ; 3.908 ; 3.908 ; Rise       ; clk             ;
+;  ram_addr[2]   ; clk        ; 3.872 ; 3.872 ; Rise       ; clk             ;
+;  ram_addr[3]   ; clk        ; 4.069 ; 4.069 ; Rise       ; clk             ;
+;  ram_addr[4]   ; clk        ; 3.999 ; 3.999 ; Rise       ; clk             ;
+;  ram_addr[5]   ; clk        ; 4.085 ; 4.085 ; Rise       ; clk             ;
+;  ram_addr[6]   ; clk        ; 3.588 ; 3.588 ; Rise       ; clk             ;
+;  ram_addr[7]   ; clk        ; 4.007 ; 4.007 ; Rise       ; clk             ;
+;  ram_addr[8]   ; clk        ; 3.716 ; 3.716 ; Rise       ; clk             ;
+;  ram_addr[9]   ; clk        ; 3.702 ; 3.702 ; Rise       ; clk             ;
+;  ram_addr[10]  ; clk        ; 3.736 ; 3.736 ; Rise       ; clk             ;
+;  ram_addr[11]  ; clk        ; 3.818 ; 3.818 ; Rise       ; clk             ;
+;  ram_addr[12]  ; clk        ; 3.672 ; 3.672 ; Rise       ; clk             ;
+;  ram_addr[13]  ; clk        ; 3.567 ; 3.567 ; Rise       ; clk             ;
+;  ram_addr[14]  ; clk        ; 3.884 ; 3.884 ; Rise       ; clk             ;
+;  ram_addr[15]  ; clk        ; 3.588 ; 3.588 ; Rise       ; clk             ;
+;  ram_addr[16]  ; clk        ; 3.712 ; 3.712 ; Rise       ; clk             ;
+;  ram_addr[17]  ; clk        ; 3.897 ; 3.897 ; Rise       ; clk             ;
+; reg_addr[*]    ; clk        ; 3.794 ; 3.794 ; Rise       ; clk             ;
+;  reg_addr[0]   ; clk        ; 3.813 ; 3.813 ; Rise       ; clk             ;
+;  reg_addr[1]   ; clk        ; 3.838 ; 3.838 ; Rise       ; clk             ;
+;  reg_addr[2]   ; clk        ; 3.794 ; 3.794 ; Rise       ; clk             ;
+;  reg_addr[3]   ; clk        ; 3.850 ; 3.850 ; Rise       ; clk             ;
+; reg_data[*]    ; clk        ; 3.781 ; 3.781 ; Rise       ; clk             ;
+;  reg_data[0]   ; clk        ; 3.854 ; 3.854 ; Rise       ; clk             ;
+;  reg_data[1]   ; clk        ; 3.966 ; 3.966 ; Rise       ; clk             ;
+;  reg_data[2]   ; clk        ; 3.839 ; 3.839 ; Rise       ; clk             ;
+;  reg_data[3]   ; clk        ; 3.781 ; 3.781 ; Rise       ; clk             ;
+;  reg_data[4]   ; clk        ; 3.795 ; 3.795 ; Rise       ; clk             ;
+; right_out[*]   ; clk        ; 3.589 ; 3.589 ; Rise       ; clk             ;
+;  right_out[0]  ; clk        ; 4.062 ; 4.062 ; Rise       ; clk             ;
+;  right_out[1]  ; clk        ; 3.992 ; 3.992 ; Rise       ; clk             ;
+;  right_out[2]  ; clk        ; 3.994 ; 3.994 ; Rise       ; clk             ;
+;  right_out[3]  ; clk        ; 3.792 ; 3.792 ; Rise       ; clk             ;
+;  right_out[4]  ; clk        ; 4.007 ; 4.007 ; Rise       ; clk             ;
+;  right_out[5]  ; clk        ; 3.741 ; 3.741 ; Rise       ; clk             ;
+;  right_out[6]  ; clk        ; 3.614 ; 3.614 ; Rise       ; clk             ;
+;  right_out[7]  ; clk        ; 3.709 ; 3.709 ; Rise       ; clk             ;
+;  right_out[8]  ; clk        ; 3.785 ; 3.785 ; Rise       ; clk             ;
+;  right_out[9]  ; clk        ; 3.823 ; 3.823 ; Rise       ; clk             ;
+;  right_out[10] ; clk        ; 3.870 ; 3.870 ; Rise       ; clk             ;
+;  right_out[11] ; clk        ; 3.806 ; 3.806 ; Rise       ; clk             ;
+;  right_out[12] ; clk        ; 3.724 ; 3.724 ; Rise       ; clk             ;
+;  right_out[13] ; clk        ; 3.683 ; 3.683 ; Rise       ; clk             ;
+;  right_out[14] ; clk        ; 3.589 ; 3.589 ; Rise       ; clk             ;
+;  right_out[15] ; clk        ; 3.784 ; 3.784 ; Rise       ; clk             ;
++----------------+------------+-------+-------+------------+-----------------+
+
+
++--------------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                            ;
++------------------+----------+-------+----------+---------+---------------------+
+; Clock            ; Setup    ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
++------------------+----------+-------+----------+---------+---------------------+
+; Worst-case Slack ; -2.236   ; 0.215 ; N/A      ; N/A     ; -1.631              ;
+;  clk             ; -2.236   ; 0.215 ; N/A      ; N/A     ; -1.631              ;
+; Design-wide TNS  ; -146.844 ; 0.0   ; 0.0      ; 0.0     ; -136.051            ;
+;  clk             ; -146.844 ; 0.000 ; N/A      ; N/A     ; -136.051            ;
++------------------+----------+-------+----------+---------+---------------------+
+
+
++-----------------------------------------------------------------------------+
+; Setup Times                                                                 ;
++---------------+------------+--------+--------+------------+-----------------+
+; Data Port     ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++---------------+------------+--------+--------+------------+-----------------+
+; codec_idle    ; clk        ; -0.379 ; -0.379 ; Rise       ; clk             ;
+; left_right    ; clk        ; 0.833  ; 0.833  ; Rise       ; clk             ;
+; play          ; clk        ; 3.799  ; 3.799  ; Rise       ; clk             ;
+; ram_data[*]   ; clk        ; 4.291  ; 4.291  ; Rise       ; clk             ;
+;  ram_data[0]  ; clk        ; 4.175  ; 4.175  ; Rise       ; clk             ;
+;  ram_data[1]  ; clk        ; 3.462  ; 3.462  ; Rise       ; clk             ;
+;  ram_data[2]  ; clk        ; 4.151  ; 4.151  ; Rise       ; clk             ;
+;  ram_data[3]  ; clk        ; 3.859  ; 3.859  ; Rise       ; clk             ;
+;  ram_data[4]  ; clk        ; 4.291  ; 4.291  ; Rise       ; clk             ;
+;  ram_data[5]  ; clk        ; 3.857  ; 3.857  ; Rise       ; clk             ;
+;  ram_data[6]  ; clk        ; 3.188  ; 3.188  ; Rise       ; clk             ;
+;  ram_data[7]  ; clk        ; 3.579  ; 3.579  ; Rise       ; clk             ;
+;  ram_data[8]  ; clk        ; 3.637  ; 3.637  ; Rise       ; clk             ;
+;  ram_data[9]  ; clk        ; 4.209  ; 4.209  ; Rise       ; clk             ;
+;  ram_data[10] ; clk        ; 3.692  ; 3.692  ; Rise       ; clk             ;
+;  ram_data[11] ; clk        ; 4.049  ; 4.049  ; Rise       ; clk             ;
+;  ram_data[12] ; clk        ; 4.083  ; 4.083  ; Rise       ; clk             ;
+;  ram_data[13] ; clk        ; 3.552  ; 3.552  ; Rise       ; clk             ;
+;  ram_data[14] ; clk        ; 3.856  ; 3.856  ; Rise       ; clk             ;
+;  ram_data[15] ; clk        ; 3.205  ; 3.205  ; Rise       ; clk             ;
+; rst           ; clk        ; 2.970  ; 2.970  ; Rise       ; clk             ;
++---------------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------------+
+; Hold Times                                                                  ;
++---------------+------------+--------+--------+------------+-----------------+
+; Data Port     ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++---------------+------------+--------+--------+------------+-----------------+
+; codec_idle    ; clk        ; 1.014  ; 1.014  ; Rise       ; clk             ;
+; left_right    ; clk        ; 0.867  ; 0.867  ; Rise       ; clk             ;
+; play          ; clk        ; -1.477 ; -1.477 ; Rise       ; clk             ;
+; ram_data[*]   ; clk        ; -1.376 ; -1.376 ; Rise       ; clk             ;
+;  ram_data[0]  ; clk        ; -1.779 ; -1.779 ; Rise       ; clk             ;
+;  ram_data[1]  ; clk        ; -1.460 ; -1.460 ; Rise       ; clk             ;
+;  ram_data[2]  ; clk        ; -1.739 ; -1.739 ; Rise       ; clk             ;
+;  ram_data[3]  ; clk        ; -1.648 ; -1.648 ; Rise       ; clk             ;
+;  ram_data[4]  ; clk        ; -1.817 ; -1.817 ; Rise       ; clk             ;
+;  ram_data[5]  ; clk        ; -1.663 ; -1.663 ; Rise       ; clk             ;
+;  ram_data[6]  ; clk        ; -1.376 ; -1.376 ; Rise       ; clk             ;
+;  ram_data[7]  ; clk        ; -1.553 ; -1.553 ; Rise       ; clk             ;
+;  ram_data[8]  ; clk        ; -1.557 ; -1.557 ; Rise       ; clk             ;
+;  ram_data[9]  ; clk        ; -1.801 ; -1.801 ; Rise       ; clk             ;
+;  ram_data[10] ; clk        ; -1.553 ; -1.553 ; Rise       ; clk             ;
+;  ram_data[11] ; clk        ; -1.679 ; -1.679 ; Rise       ; clk             ;
+;  ram_data[12] ; clk        ; -1.713 ; -1.713 ; Rise       ; clk             ;
+;  ram_data[13] ; clk        ; -1.528 ; -1.528 ; Rise       ; clk             ;
+;  ram_data[14] ; clk        ; -1.657 ; -1.657 ; Rise       ; clk             ;
+;  ram_data[15] ; clk        ; -1.387 ; -1.387 ; Rise       ; clk             ;
+; rst           ; clk        ; -0.178 ; -0.178 ; Rise       ; clk             ;
++---------------+------------+--------+--------+------------+-----------------+
+
+
++----------------------------------------------------------------------------+
+; Clock to Output Times                                                      ;
++----------------+------------+-------+-------+------------+-----------------+
+; Data Port      ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++----------------+------------+-------+-------+------------+-----------------+
+; CE             ; clk        ; 6.539 ; 6.539 ; Rise       ; clk             ;
+; LB             ; clk        ; 7.248 ; 7.248 ; Rise       ; clk             ;
+; OE             ; clk        ; 7.258 ; 7.258 ; Rise       ; clk             ;
+; UB             ; clk        ; 7.248 ; 7.248 ; Rise       ; clk             ;
+; codec_start    ; clk        ; 6.504 ; 6.504 ; Rise       ; clk             ;
+; left_out[*]    ; clk        ; 7.501 ; 7.501 ; Rise       ; clk             ;
+;  left_out[0]   ; clk        ; 7.501 ; 7.501 ; Rise       ; clk             ;
+;  left_out[1]   ; clk        ; 6.920 ; 6.920 ; Rise       ; clk             ;
+;  left_out[2]   ; clk        ; 6.922 ; 6.922 ; Rise       ; clk             ;
+;  left_out[3]   ; clk        ; 7.501 ; 7.501 ; Rise       ; clk             ;
+;  left_out[4]   ; clk        ; 6.928 ; 6.928 ; Rise       ; clk             ;
+;  left_out[5]   ; clk        ; 6.533 ; 6.533 ; Rise       ; clk             ;
+;  left_out[6]   ; clk        ; 6.529 ; 6.529 ; Rise       ; clk             ;
+;  left_out[7]   ; clk        ; 6.896 ; 6.896 ; Rise       ; clk             ;
+;  left_out[8]   ; clk        ; 6.929 ; 6.929 ; Rise       ; clk             ;
+;  left_out[9]   ; clk        ; 7.158 ; 7.158 ; Rise       ; clk             ;
+;  left_out[10]  ; clk        ; 7.166 ; 7.166 ; Rise       ; clk             ;
+;  left_out[11]  ; clk        ; 7.176 ; 7.176 ; Rise       ; clk             ;
+;  left_out[12]  ; clk        ; 7.181 ; 7.181 ; Rise       ; clk             ;
+;  left_out[13]  ; clk        ; 6.901 ; 6.901 ; Rise       ; clk             ;
+;  left_out[14]  ; clk        ; 6.503 ; 6.503 ; Rise       ; clk             ;
+;  left_out[15]  ; clk        ; 7.194 ; 7.194 ; Rise       ; clk             ;
+; ram_addr[*]    ; clk        ; 7.672 ; 7.672 ; Rise       ; clk             ;
+;  ram_addr[0]   ; clk        ; 7.314 ; 7.314 ; Rise       ; clk             ;
+;  ram_addr[1]   ; clk        ; 7.286 ; 7.286 ; Rise       ; clk             ;
+;  ram_addr[2]   ; clk        ; 7.239 ; 7.239 ; Rise       ; clk             ;
+;  ram_addr[3]   ; clk        ; 7.656 ; 7.656 ; Rise       ; clk             ;
+;  ram_addr[4]   ; clk        ; 7.531 ; 7.531 ; Rise       ; clk             ;
+;  ram_addr[5]   ; clk        ; 7.672 ; 7.672 ; Rise       ; clk             ;
+;  ram_addr[6]   ; clk        ; 6.544 ; 6.544 ; Rise       ; clk             ;
+;  ram_addr[7]   ; clk        ; 7.541 ; 7.541 ; Rise       ; clk             ;
+;  ram_addr[8]   ; clk        ; 6.877 ; 6.877 ; Rise       ; clk             ;
+;  ram_addr[9]   ; clk        ; 6.856 ; 6.856 ; Rise       ; clk             ;
+;  ram_addr[10]  ; clk        ; 6.909 ; 6.909 ; Rise       ; clk             ;
+;  ram_addr[11]  ; clk        ; 7.142 ; 7.142 ; Rise       ; clk             ;
+;  ram_addr[12]  ; clk        ; 6.773 ; 6.773 ; Rise       ; clk             ;
+;  ram_addr[13]  ; clk        ; 6.512 ; 6.512 ; Rise       ; clk             ;
+;  ram_addr[14]  ; clk        ; 7.256 ; 7.256 ; Rise       ; clk             ;
+;  ram_addr[15]  ; clk        ; 6.543 ; 6.543 ; Rise       ; clk             ;
+;  ram_addr[16]  ; clk        ; 6.867 ; 6.867 ; Rise       ; clk             ;
+;  ram_addr[17]  ; clk        ; 7.278 ; 7.278 ; Rise       ; clk             ;
+; reg_addr[*]    ; clk        ; 7.183 ; 7.183 ; Rise       ; clk             ;
+;  reg_addr[0]   ; clk        ; 7.146 ; 7.146 ; Rise       ; clk             ;
+;  reg_addr[1]   ; clk        ; 7.169 ; 7.169 ; Rise       ; clk             ;
+;  reg_addr[2]   ; clk        ; 7.109 ; 7.109 ; Rise       ; clk             ;
+;  reg_addr[3]   ; clk        ; 7.183 ; 7.183 ; Rise       ; clk             ;
+; reg_data[*]    ; clk        ; 7.507 ; 7.507 ; Rise       ; clk             ;
+;  reg_data[0]   ; clk        ; 7.188 ; 7.188 ; Rise       ; clk             ;
+;  reg_data[1]   ; clk        ; 7.507 ; 7.507 ; Rise       ; clk             ;
+;  reg_data[2]   ; clk        ; 7.195 ; 7.195 ; Rise       ; clk             ;
+;  reg_data[3]   ; clk        ; 7.090 ; 7.090 ; Rise       ; clk             ;
+;  reg_data[4]   ; clk        ; 7.110 ; 7.110 ; Rise       ; clk             ;
+; right_out[*]   ; clk        ; 7.588 ; 7.588 ; Rise       ; clk             ;
+;  right_out[0]  ; clk        ; 7.588 ; 7.588 ; Rise       ; clk             ;
+;  right_out[1]  ; clk        ; 7.475 ; 7.475 ; Rise       ; clk             ;
+;  right_out[2]  ; clk        ; 7.473 ; 7.473 ; Rise       ; clk             ;
+;  right_out[3]  ; clk        ; 7.114 ; 7.114 ; Rise       ; clk             ;
+;  right_out[4]  ; clk        ; 7.490 ; 7.490 ; Rise       ; clk             ;
+;  right_out[5]  ; clk        ; 6.892 ; 6.892 ; Rise       ; clk             ;
+;  right_out[6]  ; clk        ; 6.571 ; 6.571 ; Rise       ; clk             ;
+;  right_out[7]  ; clk        ; 6.857 ; 6.857 ; Rise       ; clk             ;
+;  right_out[8]  ; clk        ; 6.909 ; 6.909 ; Rise       ; clk             ;
+;  right_out[9]  ; clk        ; 7.147 ; 7.147 ; Rise       ; clk             ;
+;  right_out[10] ; clk        ; 7.164 ; 7.164 ; Rise       ; clk             ;
+;  right_out[11] ; clk        ; 6.931 ; 6.931 ; Rise       ; clk             ;
+;  right_out[12] ; clk        ; 6.725 ; 6.725 ; Rise       ; clk             ;
+;  right_out[13] ; clk        ; 6.783 ; 6.783 ; Rise       ; clk             ;
+;  right_out[14] ; clk        ; 6.545 ; 6.545 ; Rise       ; clk             ;
+;  right_out[15] ; clk        ; 6.909 ; 6.909 ; Rise       ; clk             ;
++----------------+------------+-------+-------+------------+-----------------+
+
+
++----------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                              ;
++----------------+------------+-------+-------+------------+-----------------+
+; Data Port      ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++----------------+------------+-------+-------+------------+-----------------+
+; CE             ; clk        ; 3.584 ; 3.584 ; Rise       ; clk             ;
+; LB             ; clk        ; 3.885 ; 3.885 ; Rise       ; clk             ;
+; OE             ; clk        ; 3.895 ; 3.895 ; Rise       ; clk             ;
+; UB             ; clk        ; 3.885 ; 3.885 ; Rise       ; clk             ;
+; codec_start    ; clk        ; 3.561 ; 3.561 ; Rise       ; clk             ;
+; left_out[*]    ; clk        ; 3.558 ; 3.558 ; Rise       ; clk             ;
+;  left_out[0]   ; clk        ; 3.975 ; 3.975 ; Rise       ; clk             ;
+;  left_out[1]   ; clk        ; 3.794 ; 3.794 ; Rise       ; clk             ;
+;  left_out[2]   ; clk        ; 3.796 ; 3.796 ; Rise       ; clk             ;
+;  left_out[3]   ; clk        ; 3.966 ; 3.966 ; Rise       ; clk             ;
+;  left_out[4]   ; clk        ; 3.803 ; 3.803 ; Rise       ; clk             ;
+;  left_out[5]   ; clk        ; 3.578 ; 3.578 ; Rise       ; clk             ;
+;  left_out[6]   ; clk        ; 3.589 ; 3.589 ; Rise       ; clk             ;
+;  left_out[7]   ; clk        ; 3.743 ; 3.743 ; Rise       ; clk             ;
+;  left_out[8]   ; clk        ; 3.804 ; 3.804 ; Rise       ; clk             ;
+;  left_out[9]   ; clk        ; 3.828 ; 3.828 ; Rise       ; clk             ;
+;  left_out[10]  ; clk        ; 3.871 ; 3.871 ; Rise       ; clk             ;
+;  left_out[11]  ; clk        ; 3.882 ; 3.882 ; Rise       ; clk             ;
+;  left_out[12]  ; clk        ; 3.885 ; 3.885 ; Rise       ; clk             ;
+;  left_out[13]  ; clk        ; 3.746 ; 3.746 ; Rise       ; clk             ;
+;  left_out[14]  ; clk        ; 3.558 ; 3.558 ; Rise       ; clk             ;
+;  left_out[15]  ; clk        ; 3.901 ; 3.901 ; Rise       ; clk             ;
+; ram_addr[*]    ; clk        ; 3.567 ; 3.567 ; Rise       ; clk             ;
+;  ram_addr[0]   ; clk        ; 3.926 ; 3.926 ; Rise       ; clk             ;
+;  ram_addr[1]   ; clk        ; 3.908 ; 3.908 ; Rise       ; clk             ;
+;  ram_addr[2]   ; clk        ; 3.872 ; 3.872 ; Rise       ; clk             ;
+;  ram_addr[3]   ; clk        ; 4.069 ; 4.069 ; Rise       ; clk             ;
+;  ram_addr[4]   ; clk        ; 3.999 ; 3.999 ; Rise       ; clk             ;
+;  ram_addr[5]   ; clk        ; 4.085 ; 4.085 ; Rise       ; clk             ;
+;  ram_addr[6]   ; clk        ; 3.588 ; 3.588 ; Rise       ; clk             ;
+;  ram_addr[7]   ; clk        ; 4.007 ; 4.007 ; Rise       ; clk             ;
+;  ram_addr[8]   ; clk        ; 3.716 ; 3.716 ; Rise       ; clk             ;
+;  ram_addr[9]   ; clk        ; 3.702 ; 3.702 ; Rise       ; clk             ;
+;  ram_addr[10]  ; clk        ; 3.736 ; 3.736 ; Rise       ; clk             ;
+;  ram_addr[11]  ; clk        ; 3.818 ; 3.818 ; Rise       ; clk             ;
+;  ram_addr[12]  ; clk        ; 3.672 ; 3.672 ; Rise       ; clk             ;
+;  ram_addr[13]  ; clk        ; 3.567 ; 3.567 ; Rise       ; clk             ;
+;  ram_addr[14]  ; clk        ; 3.884 ; 3.884 ; Rise       ; clk             ;
+;  ram_addr[15]  ; clk        ; 3.588 ; 3.588 ; Rise       ; clk             ;
+;  ram_addr[16]  ; clk        ; 3.712 ; 3.712 ; Rise       ; clk             ;
+;  ram_addr[17]  ; clk        ; 3.897 ; 3.897 ; Rise       ; clk             ;
+; reg_addr[*]    ; clk        ; 3.794 ; 3.794 ; Rise       ; clk             ;
+;  reg_addr[0]   ; clk        ; 3.813 ; 3.813 ; Rise       ; clk             ;
+;  reg_addr[1]   ; clk        ; 3.838 ; 3.838 ; Rise       ; clk             ;
+;  reg_addr[2]   ; clk        ; 3.794 ; 3.794 ; Rise       ; clk             ;
+;  reg_addr[3]   ; clk        ; 3.850 ; 3.850 ; Rise       ; clk             ;
+; reg_data[*]    ; clk        ; 3.781 ; 3.781 ; Rise       ; clk             ;
+;  reg_data[0]   ; clk        ; 3.854 ; 3.854 ; Rise       ; clk             ;
+;  reg_data[1]   ; clk        ; 3.966 ; 3.966 ; Rise       ; clk             ;
+;  reg_data[2]   ; clk        ; 3.839 ; 3.839 ; Rise       ; clk             ;
+;  reg_data[3]   ; clk        ; 3.781 ; 3.781 ; Rise       ; clk             ;
+;  reg_data[4]   ; clk        ; 3.795 ; 3.795 ; Rise       ; clk             ;
+; right_out[*]   ; clk        ; 3.589 ; 3.589 ; Rise       ; clk             ;
+;  right_out[0]  ; clk        ; 4.062 ; 4.062 ; Rise       ; clk             ;
+;  right_out[1]  ; clk        ; 3.992 ; 3.992 ; Rise       ; clk             ;
+;  right_out[2]  ; clk        ; 3.994 ; 3.994 ; Rise       ; clk             ;
+;  right_out[3]  ; clk        ; 3.792 ; 3.792 ; Rise       ; clk             ;
+;  right_out[4]  ; clk        ; 4.007 ; 4.007 ; Rise       ; clk             ;
+;  right_out[5]  ; clk        ; 3.741 ; 3.741 ; Rise       ; clk             ;
+;  right_out[6]  ; clk        ; 3.614 ; 3.614 ; Rise       ; clk             ;
+;  right_out[7]  ; clk        ; 3.709 ; 3.709 ; Rise       ; clk             ;
+;  right_out[8]  ; clk        ; 3.785 ; 3.785 ; Rise       ; clk             ;
+;  right_out[9]  ; clk        ; 3.823 ; 3.823 ; Rise       ; clk             ;
+;  right_out[10] ; clk        ; 3.870 ; 3.870 ; Rise       ; clk             ;
+;  right_out[11] ; clk        ; 3.806 ; 3.806 ; Rise       ; clk             ;
+;  right_out[12] ; clk        ; 3.724 ; 3.724 ; Rise       ; clk             ;
+;  right_out[13] ; clk        ; 3.683 ; 3.683 ; Rise       ; clk             ;
+;  right_out[14] ; clk        ; 3.589 ; 3.589 ; Rise       ; clk             ;
+;  right_out[15] ; clk        ; 3.784 ; 3.784 ; Rise       ; clk             ;
++----------------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------+
+; Setup Transfers                                                   ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; clk        ; clk      ; 607      ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------+
+; Hold Transfers                                                    ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; clk        ; clk      ; 607      ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths                            ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 20    ; 20   ;
+; Unconstrained Input Port Paths  ; 153   ; 153  ;
+; Unconstrained Output Ports      ; 64    ; 64   ;
+; Unconstrained Output Port Paths ; 64    ; 64   ;
++---------------------------------+-------+------+
+
+
++------------------------------------+
+; TimeQuest Timing Analyzer Messages ;
++------------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 32-bit TimeQuest Timing Analyzer
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Full Version
+    Info: Processing started: Tue Nov 05 10:56:57 2024
+Info: Command: quartus_sta Lab9 -c ram_codec_fsm
+Info: qsta_default_script.tcl version: #1
+Info (11104): Parallel Compilation has detected 20 hyper-threaded processors. However, the extra hyper-threaded processors will not be used by default. Parallel Compilation will use 12 of the 12 physical processors detected instead.
+Info (21077): Low junction temperature is 0 degrees C
+Info (21077): High junction temperature is 85 degrees C
+Critical Warning (332012): Synopsys Design Constraints File file not found: 'ram_codec_fsm.sdc'. A Synopsys Design Constraints File is required by the TimeQuest Timing Analyzer to get proper timing constraints. Without it, the Compiler will not properly optimize the design.
+Info (332142): No user constrained base clocks found in the design. Calling "derive_clocks -period 1.0"
+Info (332105): Deriving Clocks
+    Info (332105): create_clock -period 1.000 -name clk clk
+Info: Found TIMEQUEST_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow Model
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case setup slack is -2.236
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -2.236      -146.844 clk 
+Info (332146): Worst-case hold slack is 0.445
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.445         0.000 clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is -1.631
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -1.631      -136.051 clk 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info: Analyzing Fast Model
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case setup slack is -0.343
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -0.343        -7.933 clk 
+Info (332146): Worst-case hold slack is 0.215
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.215         0.000 clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is -1.380
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -1.380      -111.380 clk 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info (332102): Design is not fully constrained for setup requirements
+Info (332102): Design is not fully constrained for hold requirements
+Info: Quartus II 32-bit TimeQuest Timing Analyzer was successful. 0 errors, 3 warnings
+    Info: Peak virtual memory: 347 megabytes
+    Info: Processing ended: Tue Nov 05 10:57:02 2024
+    Info: Elapsed time: 00:00:05
+    Info: Total CPU time (on all processors): 00:00:00
+
+

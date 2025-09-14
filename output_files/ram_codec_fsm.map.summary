@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Tue Nov 05 10:56:30 2024
+Quartus II 32-bit Version : 13.0.1 Build 232 06/12/2013 SP 1 SJ Full Version
+Revision Name : ram_codec_fsm
+Top-level Entity Name : ram_codec_fsm
+Family : Cyclone II
+Total logic elements : 118
+    Total combinational functions : 64
+    Dedicated logic registers : 110
+Total registers : 110
+Total pins : 93
+Total virtual pins : 0
+Total memory bits : 0
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 0
